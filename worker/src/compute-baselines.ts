@@ -1,0 +1,155 @@
+// Compute per-city baselines used by insights.  Usage: npm run baselines -- pune
+// For N sampled business locations (seeded, reproducible), count each category's related
+// businesses within 500/1000/2000 m, then store percentiles. "Typical" therefore means
+// "typical around places where mapped businesses exist in this city".
+import { getCity } from "./config/cities.ts";
+import { sql } from "./db/sql.ts";
+import { metresBetween } from "./normalize.ts";
+
+const SAMPLES = 400;
+const RADII = [500, 1000, 2000] as const;
+const CELL = 0.005; // degrees (~550 m)
+const REL_TYPES = ["direct", "indirect", "complementary", "demand_indicator"] as const;
+
+const slug = process.argv[2];
+if (!slug) throw new Error("Usage: npm run baselines -- <city-slug>");
+const city = await getCity(slug);
+
+const pts = await sql<{ t: string; sc: string | null; lat: number; lng: number }[]>`
+  select place_type t, raw_categories[1] sc, st_y(location::geometry) lat, st_x(location::geometry) lng from businesses where city_id = ${city.id}`;
+const audiences = await sql<{ slug: string; place_types: string[] }[]>`select slug, place_types from audience_groups where cardinality(place_types) > 0`;
+if (pts.length < 100) throw new Error(`Only ${pts.length} businesses in ${slug}; import first`);
+const rels = await sql<{ id: string; slug: string; place_type: string; rel: string }[]>`
+  select bc.id, bc.slug, cr.related_place_type place_type, cr.relationship_type rel
+  from category_relationships cr join business_categories bc on bc.id = cr.business_category_id`;
+const [{ release } = { release: null }] = await sql`
+  select dataset_release release from dataset_imports where city_id = ${city.id} and source_name = 'overture' and status = 'completed'
+  order by finished_at desc limit 1`;
+
+// Spatial grid
+const grid = new Map<string, number[]>();
+const key = (y: number, x: number) => `${y}:${x}`;
+pts.forEach((p, i) => {
+  const k = key(Math.floor(p.lat / CELL), Math.floor(p.lng / CELL));
+  (grid.get(k) ?? grid.set(k, []).get(k)!).push(i);
+});
+
+// Seeded PRNG (mulberry32) so baselines are reproducible
+let seed = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rand = () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+const samples = Array.from({ length: Math.min(SAMPLES, pts.length) }, () => pts[Math.floor(rand() * pts.length)]);
+// counts[radius][sampleIdx] = Map<place_type, n>
+const counts = RADII.map(() => samples.map(() => new Map<string, number>()));
+const span = Math.ceil(2000 / 111_000 / CELL) + 1;
+
+samples.forEach((s, si) => {
+  const cy = Math.floor(s.lat / CELL), cx = Math.floor(s.lng / CELL);
+  for (let dy = -span; dy <= span; dy++)
+    for (let dx = -span - 1; dx <= span + 1; dx++)
+      for (const i of grid.get(key(cy + dy, cx + dx)) ?? []) {
+        const p = pts[i];
+        const d = metresBetween(s.lat, s.lng, p.lat, p.lng);
+        RADII.forEach((r, ri) => { if (d <= r) counts[ri][si].set(p.t, (counts[ri][si].get(p.t) ?? 0) + 1); });
+      }
+});
+
+const pct = (sorted: number[], q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * (sorted.length - 1)))];
+const categories = [...new Map(rels.map((r) => [r.id, r.slug])).entries()];
+const rows: Record<string, unknown>[] = [];
+for (const [catId] of categories) {
+  for (const rel of REL_TYPES) {
+    const types = rels.filter((r) => r.id === catId && r.rel === rel).map((r) => r.place_type);
+    if (!types.length) continue;
+    RADII.forEach((radius, ri) => {
+      const vals = counts[ri].map((m) => types.reduce((a, t) => a + (m.get(t) ?? 0), 0)).sort((a, b) => a - b);
+      rows.push({
+        city_id: city.id, business_category_id: catId, radius_m: radius, relationship_type: rel,
+        p25: pct(vals, 0.25), p50: pct(vals, 0.5), p75: pct(vals, 0.75), p90: pct(vals, 0.9),
+        mean: vals.reduce((a, b) => a + b, 0) / vals.length, sample_size: vals.length, dataset_release: release,
+      });
+    });
+  }
+}
+
+// ---- residents (modelled population) around the same sample points -------------
+const cells = await sql<{ lat: number; lng: number; pop: number }[]>`
+  select st_y(location::geometry) lat, st_x(location::geometry) lng, population pop from population_cells where city_id = ${city.id}`;
+const areaRows: Record<string, unknown>[] = [];
+if (cells.length) {
+  const cgrid = new Map<string, number[]>();
+  cells.forEach((c, i) => {
+    const k = key(Math.floor(c.lat / CELL), Math.floor(c.lng / CELL));
+    (cgrid.get(k) ?? cgrid.set(k, []).get(k)!).push(i);
+  });
+  const residents = RADII.map(() => samples.map(() => 0));
+  samples.forEach((s, si) => {
+    const cy = Math.floor(s.lat / CELL), cx = Math.floor(s.lng / CELL);
+    for (let dy = -span; dy <= span; dy++)
+      for (let dx = -span - 1; dx <= span + 1; dx++)
+        for (const i of cgrid.get(key(cy + dy, cx + dx)) ?? []) {
+          const d = metresBetween(s.lat, s.lng, cells[i].lat, cells[i].lng);
+          RADII.forEach((r, ri) => { if (d <= r) residents[ri][si] += cells[i].pop; });
+        }
+  });
+  RADII.forEach((radius, ri) => {
+    const vals = residents[ri].map(Math.round).sort((a, b) => a - b);
+    areaRows.push({
+      city_id: city.id, radius_m: radius, metric: "residents_estimate",
+      p25: pct(vals, 0.25), p50: pct(vals, 0.5), p75: pct(vals, 0.75), p90: pct(vals, 0.9),
+      mean: vals.reduce((a, b) => a + b, 0) / vals.length, sample_size: vals.length,
+    });
+  });
+}
+
+// ---- audience groups (students / workers / visitors) around the same sample points -------
+for (const a of audiences) {
+  RADII.forEach((radius, ri) => {
+    const vals = counts[ri].map((m) => a.place_types.reduce((s, t) => s + (m.get(t) ?? 0), 0)).sort((x, y) => x - y);
+    areaRows.push({
+      city_id: city.id, radius_m: radius, metric: `audience:${a.slug}`,
+      p25: pct(vals, 0.25), p50: pct(vals, 0.5), p75: pct(vals, 0.75), p90: pct(vals, 0.9),
+      mean: vals.reduce((x, y) => x + y, 0) / vals.length, sample_size: vals.length,
+    });
+  });
+}
+
+// ---- format shares: city-wide mix of detailed source categories among competitors ---------
+const formatRows: Record<string, unknown>[] = [];
+const normRows: Record<string, unknown>[] = [];
+const residentsTotal = cells.reduce((a, c) => a + c.pop, 0);
+for (const [catId] of categories) {
+  const competitorTypes = new Set(rels.filter((r) => r.id === catId && (r.rel === "direct" || r.rel === "indirect")).map((r) => r.place_type));
+  const directTypes = new Set(rels.filter((r) => r.id === catId && r.rel === "direct").map((r) => r.place_type));
+  const byFormat = new Map<string, number>();
+  let total = 0, direct = 0;
+  for (const p of pts) {
+    if (directTypes.has(p.t)) direct++;
+    if (!competitorTypes.has(p.t)) continue;
+    total++;
+    const f = p.sc ?? p.t;
+    byFormat.set(f, (byFormat.get(f) ?? 0) + 1);
+  }
+  for (const [source_category, n] of byFormat) {
+    formatRows.push({ city_id: city.id, business_category_id: catId, source_category, n, share: n / total });
+  }
+  normRows.push({
+    city_id: city.id, business_category_id: catId, direct_count: direct,
+    residents_total: cells.length ? Math.round(residentsTotal) : null,
+    residents_per_direct: cells.length && direct ? Math.round(residentsTotal / direct) : null,
+  });
+}
+
+await sql.begin(async (tx) => {
+  await tx`delete from category_baselines where city_id = ${city.id}`;
+  await tx`insert into category_baselines ${tx(rows)}`;
+  await tx`delete from area_baselines where city_id = ${city.id}`;
+  if (areaRows.length) await tx`insert into area_baselines ${tx(areaRows)}`;
+  await tx`delete from category_format_shares where city_id = ${city.id}`;
+  for (let i = 0; i < formatRows.length; i += 2000) await tx`insert into category_format_shares ${tx(formatRows.slice(i, i + 2000))}`;
+  await tx`delete from category_city_norms where city_id = ${city.id}`;
+  await tx`insert into category_city_norms ${tx(normRows)}`;
+});
+console.log(`  + ${formatRows.length} format shares, ${normRows.length} city norms, ${audiences.length * RADII.length} audience baselines`);
+console.log(`${city.name}: ${rows.length} category + ${areaRows.length} area baseline rows from ${samples.length} samples over ${pts.length.toLocaleString()} businesses, ${cells.length.toLocaleString()} population cells`);
+await sql.end();

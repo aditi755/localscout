@@ -1,0 +1,36 @@
+{
+  "name": "localscout-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "release": "tsx src/discover-release.ts",
+    "extract": "tsx src/extract-city.ts",
+    "explore": "tsx src/explore.ts",
+    "ping": "tsx src/db/ping.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "import": "tsx src/import-city.ts",
+    "vacuum": "tsx src/db/vacuum.ts",
+    "sizes": "tsx src/db/sizes.ts",
+    "radius": "tsx src/db/test-radius.ts",
+    "localities": "tsx src/import-localities.ts",
+    "baselines": "tsx src/compute-baselines.ts",
+    "areas": "tsx src/compute-areas.ts",
+    "population": "tsx src/import-population.ts",
+    "chains": "tsx src/detect-chains.ts",
+    "backfill-brands": "tsx src/backfill-brands.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "dotenv": "^18.0.10",
+    "geotiff": "^3.0.5",
+    "hyparquet": "^1.33.2",
+    "hyparquet-compressors": "^1.1.3",
+    "postgres": "^4.1.1"
+  }
+}

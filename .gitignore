@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# worker data downloads (large)
+/worker/data/
+/worker/node_modules/
+
+# generated (copied from node_modules on dev/build)
+/public/maplibre/
