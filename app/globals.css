@@ -105,3 +105,12 @@ input:focus, select:focus {
   color: var(--color-ink-soft);
   font-family: var(--font-sans);
 }
+
+/* Landing sketch: the walking ring opens, then shops pop in. */
+@keyframes scout-ring { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes scout-pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.scout-ring { transform-box: fill-box; transform-origin: center; animation: scout-ring 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.scout-pop { transform-box: fill-box; transform-origin: center; animation: scout-pop 0.45s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .scout-ring, .scout-pop { animation: none; }
+}

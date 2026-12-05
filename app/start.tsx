@@ -2,24 +2,13 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { TERMS, term } from "@/lib/plain";
-import { Icon, IconBadge, type IconName, type Tone } from "./explore/icons";
+import { Icon, IconBadge } from "./explore/icons";
 import { viewQuery, type City } from "./explore/shared";
+import { cityIcon, Landing } from "./landing";
 import { LocateButton, PlaceSearch } from "./place-search";
 
-/** One line under each business type on the first screen. */
-const HINT: Record<string, { hint: string; tone: Tone }> = {
-  "kirana-grocery": { hint: "Daily needs", tone: "sage" },
-  "stationery-books": { hint: "Students & offices", tone: "sky" },
-  "salon-personal-care": { hint: "Hair & beauty", tone: "clay" },
-  "gym-fitness": { hint: "Fitness", tone: "clay" },
-  "coaching-tuition": { hint: "Classes & tutors", tone: "sky" },
-  "cafe-restaurant": { hint: "Food & drink", tone: "honey" },
-  pharmacy: { hint: "Medicines", tone: "sage" },
-  "clothing-footwear": { hint: "Fashion", tone: "honey" },
-  "clinic-diagnostic": { hint: "Doctors & tests", tone: "sky" },
-};
 const CARD = "rounded-3xl border border-line bg-card transition duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-[0_10px_30px_rgb(61_58_53/0.08)] focus-visible:outline-2 focus-visible:outline-sage motion-reduce:hover:translate-y-0";
 
 /** Three questions, one per screen. Answers live in the URL so the phone's Back button works. */
@@ -33,45 +22,21 @@ export default function Start() {
     fetch("/api/cities").then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => setCities(c.cities ?? [])).catch(() => setFailed(true));
   }, []);
 
-  if (!business || !TERMS[business]) return <ChooseBusiness />;
-  if (failed) return <p role="alert" className="rounded-2xl bg-clay-wash px-4 py-3 text-rose-deep">We couldn&apos;t load the cities. Check your connection and reload the page.</p>;
+  // The landing sentence answers business and city in one go; "change" sends people back to it to edit.
+  if (!business || !TERMS[business] || params.has("change")) return <Landing cities={cities} failed={failed} initialBusiness={business} initialCity={city} />;
+  if (failed) return <p role="alert" className="mx-auto max-w-6xl rounded-2xl bg-clay-wash px-4 py-3 text-rose-deep">We couldn&apos;t load the cities. Check your connection and reload the page.</p>;
   const chosen = cities?.find((c) => c.slug === city);
-  if (!city || (cities && !chosen)) return <ChooseCity business={business} cities={cities} />;
-  return <ChoosePlace business={business} city={city} cityName={chosen?.name ?? "the city"} cities={cities ?? []} />;
+  if (!city || (cities && !chosen)) return <StepLayout business={business}><ChooseCity business={business} cities={cities} /></StepLayout>;
+  return <StepLayout business={business}><ChoosePlace business={business} city={city} cityName={chosen?.name ?? "the city"} cities={cities ?? []} /></StepLayout>;
 }
 
-export function ChooseBusiness() {
+/** Later steps keep the example card beside them on wide screens. */
+function StepLayout({ business, children }: { business: string; children: ReactNode }) {
   return (
-    <>
-      <p className="inline-flex items-center gap-2 rounded-full bg-sage-wash px-3 py-1 text-xs font-semibold text-sage-deep">
-        <span className="h-1.5 w-1.5 rounded-full bg-sage-deep" />Free · open data · no sign-up
-      </p>
-      <h1 className="mt-4 font-hand text-5xl font-semibold leading-[0.95] text-balance sm:text-7xl">Thinking of opening a shop?</h1>
-      <p className="mt-4 max-w-lg text-lg text-ink-soft">See which shops are already there and who lives nearby, before you spend any money.</p>
-
-      <Steps at={1} />
-      <h2 className="mb-3 text-lg font-semibold">What do you want to open?</h2>
-      <ul className="grid grid-cols-3 gap-2 sm:gap-3">
-        {Object.entries(TERMS).map(([slug, t]) => (
-          <li key={slug}>
-            <Link href={`/?business=${slug}`} scroll={false} className={`${CARD} flex h-full flex-col items-center gap-2 px-2 py-4 text-center sm:items-start sm:p-4 sm:text-left`}>
-              <IconBadge d={t.icon} tone={HINT[slug]?.tone ?? "sage"} />
-              <span className="text-sm font-semibold leading-tight">{t.label}</span>
-              <span className="hidden text-xs text-ink-soft sm:block">{HINT[slug]?.hint}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <ol className="mt-10 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-3">
-        {([["store", "Pick your shop and city"], ["pin", "Drop a pin, or let us suggest areas"], ["check", "See shops, people and what to check next"]] as [IconName, string][]).map(([icon, text], i) => (
-          <li key={text} className="flex items-start gap-3">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-card text-ink-soft"><Icon name={icon} className="h-4 w-4" /></span>
-            <span><b className="block text-xs text-ink-faint">Step {i + 1}</b>{text}</span>
-          </li>
-        ))}
-      </ol>
-    </>
+    <div className="relative mx-auto grid max-w-6xl items-start gap-12 px-5 pb-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
+      <div className="min-w-0">{children}</div>
+      <div className="hidden lg:sticky lg:top-10 lg:block"><PreviewCard business={business} /></div>
+    </div>
   );
 }
 
@@ -131,15 +96,15 @@ function ChoosePlace({ business, city, cityName, cities }: { business: string; c
 }
 
 /** Progress, with the answers so far as chips that go back to that question. */
-function Steps({ at, business, city, cityName }: { at: 1 | 2 | 3; business?: string; city?: string; cityName?: string }) {
+function Steps({ at, business, city, cityName }: { at: 2 | 3; business?: string; city?: string; cityName?: string }) {
   const t = business ? term(business) : null;
   const items = [
-    { n: 1, label: "Business", done: t?.label, href: "/" },
-    { n: 2, label: "City", done: city ? cityName : undefined, href: `/?business=${business}` },
+    { n: 1, label: "Business", done: t?.label, href: `/?change=1&business=${business}${city ? `&city=${city}` : ""}` },
+    { n: 2, label: "City", done: city ? cityName : undefined, href: `/?change=1&business=${business}&city=${city}` },
     { n: 3, label: "Place", done: undefined, href: "" },
   ];
   return (
-    <nav aria-label="Progress" className={at === 1 ? "mb-4 mt-9" : "mb-7"}>
+    <nav aria-label="Progress" className="mb-7">
       <ol className="flex flex-wrap items-center gap-1.5 text-sm">
         {items.map((s, i) => (
           <li key={s.n} className="flex items-center gap-1.5">
@@ -163,19 +128,9 @@ function Steps({ at, business, city, cityName }: { at: 1 | 2 | 3; business?: str
   );
 }
 
-function cityIcon(slug: string): IconName {
-  const k = `city-${slug}`;
-  return (k === "city-delhi-ncr" || k === "city-pune" || k === "city-bengaluru") ? k : "city";
-}
-
 // ---- The example card on the right (wide screens) -------------------------------------------
 
 /** What the result looks like, drawn by hand. Example numbers, labelled as such. */
-export function Preview() {
-  const params = useSearchParams();
-  return <PreviewCard business={params.get("business")} />;
-}
-
 export function PreviewCard({ business }: { business: string | null }) {
   const t = term(business && TERMS[business] ? business : "cafe-restaurant");
   return (

@@ -8,7 +8,7 @@ export const INPUT = "w-full rounded-xl border border-line bg-card px-3 py-2 tex
 export type Hit = { name: string; kind: string; source: string; lat: number; lng: number };
 
 /** Type a neighbourhood or landmark, pick it from the list. Clears itself after a pick. */
-export function PlaceSearch({ city, placeholder, onPick }: { city: string; placeholder: string; onPick: (h: Hit) => void }) {
+export function PlaceSearch({ city, placeholder, onPick, inputClassName = INPUT }: { city: string; placeholder: string; onPick: (h: Hit) => void; inputClassName?: string }) {
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<{ key: string; hits: Hit[] | null } | null>(null);
   const q = query.trim();
@@ -31,7 +31,7 @@ export function PlaceSearch({ city, placeholder, onPick }: { city: string; place
 
   return (
     <div className="relative">
-      <input className={INPUT} aria-label={placeholder} placeholder={placeholder} value={query} onChange={(e) => setQuery(e.target.value)} />
+      <input className={inputClassName} aria-label={placeholder} placeholder={placeholder} value={query} onChange={(e) => setQuery(e.target.value)} />
       {current && (
         <ul className="absolute z-10 mt-1.5 max-h-72 w-full overflow-y-auto rounded-xl border border-line bg-card py-1 text-sm shadow-[0_8px_24px_rgb(61_58_53/0.08)]">
           {current.hits?.map((h, i) => (
