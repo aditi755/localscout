@@ -1,8 +1,8 @@
 // Deterministic metrics from an area snapshot. No AI, no estimates beyond the source data.
 import {
   RELATIONSHIPS,
-  type Audience, type Band, type Baseline, type Baselines, type Chains, type FormatShare,
-  type Metrics, type PeoplePerShop, type Relationship, type SnapshotBusiness,
+  type AgeGroup, type AreaCharacter, type Audience, type Band, type Baseline, type Baselines, type Chains, type FormatShare,
+  type Metrics, type PeoplePerShop, type PremiumSignal, type Relationship, type ResidentProfile, type SnapshotBusiness,
 } from "./types";
 
 const BAND_EDGES = [250, 500, 1000, 2000] as const;
@@ -23,7 +23,43 @@ export type MetricInputs = {
   audienceBaselines: Map<string, Baseline>;        // audience slug -> baseline at this radius
   contextCounts: Record<string, number>;           // place_type -> count within radius (all categories)
   cityResidentsPerDirect: number | null;
+  /** Sums of area_profile_cells (building character) around the point (null if none). */
+  profile: ProfileSums | null;
+  /** Sums of age_cells (WorldPop 2026) around the point (null if none). */
+  ages: AgeSums | null;
+  premiumBrands: { name: string; segment: string; count: number }[];
+  /** area_baselines for this city + radius, keyed by metric (share:*, built:*, premium_brands). */
+  areaBaselines: Map<string, Baseline>;
+  /** Age groups that matter most for this category. */
+  focusGroups: AgeGroup[];
 };
+
+export type ProfileSums = { built: number | null; height_sum: number | null; cells: number };
+export type AgeSums = { total: number | null; cells: number } & Record<AgeGroup, number | null>;
+
+export const AGE_YEAR = 2026;
+const AGE_GROUPS: AgeGroup[] = ["children_0_14", "youth_15_24", "young_adults_25_34", "adults_35_59", "elderly_60p", "women_15_59"];
+const AGE_LABELS: Record<AgeGroup, string> = {
+  children_0_14: "Children (0–14)",
+  youth_15_24: "Young people (15–24)",
+  young_adults_25_34: "Young adults (25–34)",
+  adults_35_59: "Middle-aged adults (35–59)",
+  elderly_60p: "Older people (60+)",
+  women_15_59: "Women aged 15–59",
+};
+
+/** Plain description of how built-up an area is, relative to the city (the index is not a floor count). */
+function characterLabel(band: Band | null) {
+  switch (band) {
+    case "very_high": return "Much more built-up than most of the city: tall and closely packed buildings";
+    case "high": return "More built-up than most of the city: taller or more closely packed buildings";
+    case "low": return "Less built-up than most of the city: lower or more spread-out buildings";
+    case "typical": return "About as built-up as most of the city";
+    default: return "Built-up level unknown";
+  }
+}
+
+const typical = (b: Baseline | undefined): [number, number] | null => (b && b.sample_size >= 50 ? [b.p25, b.p75] : null);
 
 export function bandOf(v: number, b: Baseline | null | undefined): Band | null {
   if (!b || b.sample_size < 50) return null;
@@ -134,6 +170,45 @@ export function computeMetrics(i: MetricInputs): Metrics {
     reliable,
   };
 
+  // ---- who lives here: age mix (shares), building character, premium brands -------------
+  const p = i.profile;
+  const ag = i.ages;
+  const pop = ag?.total ?? 0;
+  const resident_profile: ResidentProfile | null = ag && pop >= 100
+    ? {
+        year: AGE_YEAR,
+        groups: AGE_GROUPS
+          .map((g) => {
+            const share = round((ag[g] ?? 0) / pop, 3);
+            const b = i.areaBaselines.get(`share:${g}`);
+            // The city's middle range must span at least 10% of the typical share, or nearby areas
+            // differ too little for "more/fewer than usual" to mean anything.
+            const varies = !!b && b.sample_size >= 50 && b.p50 > 0 && (b.p75 - b.p25) / b.p50 >= 0.1;
+            return {
+              slug: g, label: AGE_LABELS[g], share, varies,
+              band: varies ? bandOf(share, b) : null, city_typical: varies ? typical(b) : null,
+              focus: i.focusGroups.includes(g),
+            };
+          })
+          .sort((a, b) => Number(b.focus) - Number(a.focus)),
+      }
+    : null;
+  const built = p?.built ?? 0;
+  const area_character: AreaCharacter | null = p && built >= 5
+    ? (() => {
+        const index = round((p.height_sum ?? 0) / built, 1);
+        const band = bandOf(index, i.areaBaselines.get("built:avg_height"));
+        return { built_index: index, label: characterLabel(band), band };
+      })()
+    : null;
+  const premiumCount = i.premiumBrands.reduce((s, b) => s + b.count, 0);
+  const premium: PremiumSignal = {
+    count: premiumCount,
+    brands: i.premiumBrands,
+    band: bandOf(premiumCount, i.areaBaselines.get("premium_brands")),
+    city_typical: typical(i.areaBaselines.get("premium_brands")),
+  };
+
   return {
     radius_m: radiusM,
     area_km2: round(areaKm2, 3),
@@ -156,6 +231,9 @@ export function computeMetrics(i: MetricInputs): Metrics {
     chains,
     audiences,
     people_per_shop,
+    resident_profile,
+    area_character,
+    premium,
   };
 }
 
@@ -176,6 +254,9 @@ export function metricsToRows(m: Metrics) {
     { metric_name: "chain_share", metric_value: m.chains.chain_share, metadata: { chains: m.chains } },
     { metric_name: "audiences", metric_value: null, metadata: { items: m.audiences } },
     { metric_name: "residents_per_direct_competitor", metric_value: m.people_per_shop.local, metadata: { people_per_shop: m.people_per_shop } },
+    { metric_name: "resident_profile", metric_value: null, metadata: { profile: m.resident_profile } },
+    { metric_name: "area_built_index", metric_value: m.area_character?.built_index ?? null, metadata: { character: m.area_character } },
+    { metric_name: "premium_brands", metric_value: m.premium.count, metadata: { premium: m.premium } },
   ];
   for (const r of RELATIONSHIPS) {
     rows.push({ metric_name: `count_${r}`, metric_value: m.counts[r], metadata: m.baselines[r] ? { city_baseline: m.baselines[r] } : {} });
@@ -214,6 +295,9 @@ export function rowsToMetrics(rows: { metric_name: string; metric_value: number 
     chains: meta<Metrics["chains"]>("chain_share", "chains") ?? { competitors_total: 0, chain_competitors: 0, independent_competitors: 0, chain_share: null, brands: [] },
     audiences: meta<Metrics["audiences"]>("audiences", "items") ?? [],
     people_per_shop: meta<Metrics["people_per_shop"]>("residents_per_direct_competitor", "people_per_shop") ?? { local: null, city_norm: null, ratio_to_city: null, reliable: false },
+    resident_profile: meta<Metrics["resident_profile"]>("resident_profile", "profile") ?? null,
+    area_character: meta<Metrics["area_character"]>("area_built_index", "character") ?? null,
+    premium: meta<Metrics["premium"]>("premium_brands", "premium") ?? { count: 0, brands: [], band: null, city_typical: null },
   };
 }
 

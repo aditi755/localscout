@@ -18,7 +18,9 @@
     "areas": "tsx src/compute-areas.ts",
     "population": "tsx src/import-population.ts",
     "chains": "tsx src/detect-chains.ts",
-    "backfill-brands": "tsx src/backfill-brands.ts"
+    "backfill-brands": "tsx src/backfill-brands.ts",
+    "area-profile": "tsx src/import-area-profile.ts",
+    "ages": "tsx src/import-ages.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

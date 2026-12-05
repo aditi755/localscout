@@ -2,14 +2,14 @@ import "server-only";
 import { supabaseServer } from "@/lib/supabase";
 import { getCoverage } from "./coverage";
 import { buildInsights } from "./insights";
-import { computeMetrics, type AudienceConfig } from "./metrics";
-import { AnalysisError, type Baseline, type Baselines, type SnapshotBusiness } from "./types";
+import { computeMetrics, type AgeSums, type AudienceConfig, type ProfileSums } from "./metrics";
+import { AnalysisError, type AgeGroup, type Baseline, type Baselines, type SnapshotBusiness } from "./types";
 
 export type AreaQuery = { city: string; category: string; lat: number; lng: number; radius: number };
 
 /** What open data cannot tell a business owner (shown with every analysis). */
 export const DATA_GAPS = [
-  "Who lives here: their age, income or how much they spend.",
+  "How much people here earn or spend. We only show hints: building types and premium brands nearby.",
   "How many people walk past, and when.",
   "How well the other shops are doing: their sales, ratings or reviews.",
   "Rent, and whether a shop space is free.",
@@ -45,11 +45,12 @@ export async function analyseArea(q: AreaQuery) {
   const snap = snapRes.data as {
     city: string | null; total_mapped: number; residents_estimate: number | null;
     context_counts: Record<string, number>; businesses: SnapshotBusiness[];
+    profile: ProfileSums | null; ages: AgeSums | null; premium_brands: { name: string; segment: string; count: number }[];
   };
   if (!snap.city) throw new AnalysisError("This spot is outside the cities we cover. Tap inside the city, or search for a neighbourhood.");
   if (snap.city !== city.slug) throw new AnalysisError(`This spot isn't in ${city.name}. Change the city, or tap somewhere inside ${city.name}.`);
 
-  const [baseRes, areaRes, fmtRes, audRes, normRes, coverage] = await Promise.all([
+  const [baseRes, areaRes, fmtRes, audRes, normRes, focusRes, coverage] = await Promise.all([
     db.from("category_baselines").select("relationship_type, p25, p50, p75, p90, mean, sample_size")
       .eq("city_id", city.id).eq("business_category_id", category.id).eq("radius_m", q.radius),
     db.from("area_baselines").select("metric, p25, p50, p75, p90, mean, sample_size")
@@ -60,9 +61,10 @@ export async function analyseArea(q: AreaQuery) {
       .eq("business_category_id", category.id),
     db.from("category_city_norms").select("residents_per_direct")
       .eq("city_id", city.id).eq("business_category_id", category.id).maybeSingle(),
+    db.from("category_profile_focus").select("group_slug").eq("business_category_id", category.id),
     getCoverage(db, city.id, category.id, city.last_data_refresh),
   ]);
-  for (const r of [baseRes, areaRes, fmtRes, audRes, normRes]) if (r.error) throw r.error;
+  for (const r of [baseRes, areaRes, fmtRes, audRes, normRes, focusRes]) if (r.error) throw r.error;
 
   const baselines: Baselines = Object.fromEntries(
     (baseRes.data ?? []).map(({ relationship_type, ...b }) => [relationship_type, b]),
@@ -89,6 +91,11 @@ export async function analyseArea(q: AreaQuery) {
     audienceBaselines: new Map([...areaBaselines].filter(([k]) => k.startsWith("audience:")).map(([k, v]) => [k.slice(9), v])),
     contextCounts: snap.context_counts ?? {},
     cityResidentsPerDirect: normRes.data?.residents_per_direct ?? null,
+    profile: snap.profile && snap.profile.cells > 0 ? snap.profile : null,
+    ages: snap.ages && snap.ages.cells > 0 ? snap.ages : null,
+    premiumBrands: (snap.premium_brands ?? []).map((b) => ({ ...b, count: Number(b.count) })),
+    areaBaselines,
+    focusGroups: (focusRes.data ?? []).map((f) => f.group_slug as AgeGroup),
   });
   if (metrics.total_mapped_in_radius < 15) {
     coverage.local_warning = "Very few mapped businesses around this point; results may reflect mapping gaps.";

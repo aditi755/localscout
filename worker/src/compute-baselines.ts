@@ -140,6 +140,83 @@ for (const [catId] of categories) {
   });
 }
 
+// ---- resident age shares (2026), building character, premium brands ---------------------
+// Same sample points. Like area_snapshot: building cells (~450 m) use at least 700 m,
+// age cells (~1 km) at least 1 km.
+const prof = await sql<{ lat: number; lng: number; built: number; low: number; high: number; hsum: number }[]>`
+  select st_y(location::geometry) lat, st_x(location::geometry) lng,
+         coalesce(built_subcells, 0) built, coalesce(low_rise, 0) low, coalesce(high_rise, 0) high, coalesce(height_sum, 0) hsum
+  from area_profile_cells where city_id = ${city.id}`;
+const AGE_GROUPS = ["children_0_14", "youth_15_24", "young_adults_25_34", "adults_35_59", "elderly_60p", "women_15_59"] as const;
+const ageCells = await sql<({ lat: number; lng: number; total: number } & Record<(typeof AGE_GROUPS)[number], number>)[]>`
+  select st_y(location::geometry) lat, st_x(location::geometry) lng, total,
+         children_0_14, youth_15_24, young_adults_25_34, adults_35_59, elderly_60p, women_15_59
+  from age_cells where city_id = ${city.id}`;
+const premium = await sql<{ lat: number; lng: number }[]>`
+  select st_y(b.location::geometry) lat, st_x(b.location::geometry) lng
+  from businesses b join premium_brands pb on b.normalized_name like pb.name_prefix || '%'
+  where b.city_id = ${city.id}`;
+const pushBaseline = (metric: string, radius: number, raw: number[]) => {
+  const vals = raw.filter((v) => Number.isFinite(v)).sort((x, y) => x - y);
+  if (vals.length < 50) return;
+  areaRows.push({
+    city_id: city.id, radius_m: radius, metric,
+    p25: pct(vals, 0.25), p50: pct(vals, 0.5), p75: pct(vals, 0.75), p90: pct(vals, 0.9),
+    mean: vals.reduce((x, y) => x + y, 0) / vals.length, sample_size: vals.length,
+  });
+};
+const gridOf = <T extends { lat: number; lng: number }>(items: T[]) => {
+  const g = new Map<string, number[]>();
+  items.forEach((c, i) => {
+    const k = key(Math.floor(c.lat / CELL), Math.floor(c.lng / CELL));
+    (g.get(k) ?? g.set(k, []).get(k)!).push(i);
+  });
+  return g;
+};
+const near = <T extends { lat: number; lng: number }>(items: T[], g: Map<string, number[]>, s: { lat: number; lng: number }, r: number) => {
+  const out: T[] = [];
+  const cy = Math.floor(s.lat / CELL), cx = Math.floor(s.lng / CELL);
+  for (let dy = -span; dy <= span; dy++)
+    for (let dx = -span - 1; dx <= span + 1; dx++)
+      for (const i of g.get(key(cy + dy, cx + dx)) ?? []) if (metresBetween(s.lat, s.lng, items[i].lat, items[i].lng) <= r) out.push(items[i]);
+  return out;
+};
+if (prof.length) {
+  const pg = gridOf(prof);
+  for (const radius of RADII) {
+    const lowShare: number[] = [], highShare: number[] = [], avgHeight: number[] = [];
+    for (const s of samples) {
+      const cs = near(prof, pg, s, Math.max(radius, 700));
+      const built = cs.reduce((a, c) => a + c.built, 0);
+      if (built >= 5) {
+        lowShare.push(cs.reduce((a, c) => a + c.low, 0) / built);
+        highShare.push(cs.reduce((a, c) => a + c.high, 0) / built);
+        avgHeight.push(cs.reduce((a, c) => a + c.hsum, 0) / built);
+      }
+    }
+    pushBaseline("built:low_rise_share", radius, lowShare);
+    pushBaseline("built:high_rise_share", radius, highShare);
+    pushBaseline("built:avg_height", radius, avgHeight);
+  }
+}
+if (ageCells.length) {
+  const ag = gridOf(ageCells);
+  for (const radius of RADII) {
+    const shares = Object.fromEntries(AGE_GROUPS.map((g) => [g, [] as number[]]));
+    for (const s of samples) {
+      const cs = near(ageCells, ag, s, Math.max(radius, 1000));
+      const total = cs.reduce((a, c) => a + c.total, 0);
+      if (total < 100) continue;
+      for (const g of AGE_GROUPS) shares[g].push(cs.reduce((a, c) => a + c[g], 0) / total);
+    }
+    for (const [g, vals] of Object.entries(shares)) pushBaseline(`share:${g}`, radius, vals);
+  }
+}
+{
+  const bg = gridOf(premium);
+  for (const radius of RADII) pushBaseline("premium_brands", radius, samples.map((s) => near(premium, bg, s, radius).length));
+}
+
 await sql.begin(async (tx) => {
   await tx`delete from category_baselines where city_id = ${city.id}`;
   await tx`insert into category_baselines ${tx(rows)}`;

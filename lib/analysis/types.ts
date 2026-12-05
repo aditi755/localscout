@@ -35,6 +35,39 @@ export type Chains = {
   brands: { name: string; count: number }[];
 };
 
+export type AgeGroup = "children_0_14" | "youth_15_24" | "young_adults_25_34" | "adults_35_59" | "elderly_60p" | "women_15_59";
+
+/** Modelled share of residents in each group (WorldPop 2026 estimate), compared with the city. */
+export type ResidentProfile = {
+  /** Year the estimate is for (absent in analyses saved before the 2026 data). */
+  year?: number;
+  /**
+   * varies = false when the source gives (nearly) the same share across the city: the age split
+   * comes from census age ratios for large areas, so it often cannot tell neighbourhoods apart.
+   * Then band and city_typical are null and the share is only a city-wide figure.
+   */
+  groups: { slug: AgeGroup; label: string; share: number; varies: boolean; band: Band | null; city_typical: [number, number] | null; focus: boolean }[];
+};
+
+/**
+ * How built-up the area is (GHS-BUILT-H 2018 "average gross building height": building volume
+ * spread over the whole ground, so it mixes height and how densely buildings cover the land).
+ * Only meaningful relative to the city; it is NOT a floor count.
+ */
+export type AreaCharacter = {
+  /** Built-up index in metres (volume ÷ ground area), for comparison only. */
+  built_index: number;
+  label: string;
+  band: Band | null;
+};
+
+export type PremiumSignal = {
+  count: number;
+  brands: { name: string; segment: string; count: number }[];
+  band: Band | null;
+  city_typical: [number, number] | null;
+};
+
 export type PeoplePerShop = {
   local: number | null;
   city_norm: number | null;
@@ -92,6 +125,10 @@ export type Metrics = {
   chains: Chains;
   audiences: Audience[];
   people_per_shop: PeoplePerShop;
+  /** null when the city has no profile data yet. */
+  resident_profile: ResidentProfile | null;
+  area_character: AreaCharacter | null;
+  premium: PremiumSignal;
 };
 
 export class AnalysisError extends Error {

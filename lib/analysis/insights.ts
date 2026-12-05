@@ -116,6 +116,72 @@ export function buildInsights({ metrics: m, businesses, coverage, categorySlug, 
     if (ins) out.push(ins);
   }
 
+  // 1b. Who lives here: age mix, building character, premium brands
+  const prof = m.resident_profile;
+  if (prof) {
+    const focus = prof.groups.filter((g) => g.focus);
+    const shown = focus.length ? focus : prof.groups.slice(0, 2);
+    const pctOf = (x: number) => `${Math.round(x * 100)}%`;
+    const local = shown.filter((g) => g.varies);
+    const year = prof.year;
+    const AGE_SOURCE = year
+      ? `WorldPop estimate for ${year}: census age patterns for large areas, updated to match the UN's latest figures for India. Covers at least 1 km around the point.`
+      : "Older estimate based on 2011 census age ratios (Meta/CIESIN HRSL). Run this analysis again to get 2026 figures.";
+    const est = year ? ` (${year} estimate)` : "";
+    if (local.length) {
+      out.push({
+        title: `Who lives here${est}: ${local.map((g) => `${g.label.toLowerCase()} ${pctOf(g.share)}`).join(", ")}`,
+        description: local.map((g) =>
+          `${g.label} are about ${pctOf(g.share)} of residents` +
+          (g.band && g.city_typical ? ` (${g.band === "typical" ? "typical" : g.band === "low" ? "lower than usual" : "higher than usual"} for ${cityName}, where most areas are ${pctOf(g.city_typical[0])}–${pctOf(g.city_typical[1])})` : "")).join(". ") + ".",
+        insight_type: "resident_profile", evidence_status: "observed_fact", confidence: "medium",
+        supporting_metrics: { groups: prof.groups },
+        supporting_source_ids: [],
+        limitations: `${AGE_SOURCE} Nearby spots often look alike.`,
+      });
+    } else {
+      out.push({
+        title: `Age mix${est}: about the same as the rest of ${cityName}`,
+        description: `Around here, about ${shown.map((g) => `${pctOf(g.share)} of residents are ${g.label.toLowerCase()}`).join(" and ")}. The estimate gives nearly the same age mix across ${cityName}, so it cannot tell this neighbourhood apart from others.`,
+        insight_type: "resident_profile", evidence_status: "observed_fact", confidence: "low",
+        supporting_metrics: { groups: prof.groups },
+        supporting_source_ids: [],
+        limitations: `${AGE_SOURCE} To learn who actually lives here, look around at different times or ask local shopkeepers.`,
+      });
+    }
+  }
+  const area = m.area_character;
+  if (area && area.band) {
+    out.push({
+      title: `Kind of area: ${area.label.split(":")[0].toLowerCase().replace("the city", cityName)}`,
+      description: `${area.label.replace("the city", cityName)}. This mixes how tall buildings are with how closely they cover the ground.`,
+      insight_type: "area_character", evidence_status: "observed_fact", confidence: "medium",
+      supporting_metrics: { ...area },
+      supporting_source_ids: [],
+      limitations: "From 2018 satellite-based building data (EC JRC GHS-BUILT-H), compared with the rest of the city. It is not a floor count, and not income data.",
+    });
+  }
+  const pr = m.premium;
+  if (pr.count > 0 || pr.band) {
+    out.push({
+      title: pr.count ? `${pr.count} premium brand outlets within ${r}` : `No premium brands within ${r}`,
+      description: (pr.count ? `Including ${pr.brands.slice(0, 5).map((b) => (b.count > 1 ? `${b.name} (${b.count})` : b.name)).join(", ")}.` : "") +
+        (pr.band && pr.city_typical ? ` That is ${BAND_WORDS[pr.band]} ${cityName} (most areas: ${pr.city_typical[0]}–${pr.city_typical[1]}).` : ""),
+      insight_type: "premium_brands", evidence_status: "observed_fact", confidence: "medium",
+      supporting_metrics: { ...pr },
+      supporting_source_ids: [], limitations: "Based on a fixed list of premium and mid-premium brands, matched by name in open map data.",
+    });
+    if (pr.band === "high" || pr.band === "very_high") {
+      out.push({
+        title: "Signs of higher spending nearby",
+        description: `Premium brands usually open where people spend more, so having more of them than most of ${cityName} hints at higher spending power around here. It does not tell you how much your own customers would spend.`,
+        insight_type: "premium_pattern", evidence_status: "inferred_pattern", confidence: "low",
+        supporting_metrics: { premium_count: pr.count, band: pr.band },
+        supporting_source_ids: [], limitations: "A hint only: there is no open income data for neighbourhoods in India.",
+      });
+    }
+  }
+
   // 2. People per shop
   const pps = m.people_per_shop;
   const residentsPrimary = m.audiences.some((a) => a.slug === "residents" && a.relevance === "primary");

@@ -5,7 +5,7 @@ export type Result = AreaAnalysis & { query_ms: number };
 export type Biz = SnapshotBusiness;
 export type Rel = Relationship;
 export type Point = { lat: number; lng: number };
-export type City = { slug: string; name: string; lat: number; lng: number; xmin: number; ymin: number; xmax: number; ymax: number };
+export type City = { slug: string; name: string; state?: string; lat: number; lng: number; xmin: number; ymin: number; xmax: number; ymax: number };
 /** Everything a shared link restores. */
 export type View = { city: string; category: string; radius: number; point: Point | null };
 /** A business highlighted on both map and list; `from` is the side the user acted on. */

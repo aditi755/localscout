@@ -9,11 +9,11 @@
 // hrsl — Meta/CIESIN High Resolution Settlement Layer v1.5, 1 arc-second (~30 m), CC BY 4.0.
 //        Cloud-Optimized GeoTIFFs read via HTTP range requests.
 // Both are summed into ~150–180 m cells and stored in population_cells (replacing the city's rows).
-import { inflateRawSync } from "node:zlib";
-import { fromArrayBuffer, fromUrl, type GeoTIFFImage } from "geotiff";
+import { fromUrl, type GeoTIFFImage } from "geotiff";
 import { getCity, type BBox, type City } from "./config/cities.ts";
 import { sql } from "./db/sql.ts";
 import { intersects } from "./overture/release.ts";
+import { download, ghslTileIds, installRetryingFetch, zippedGeoTiff } from "./raster/sources.ts";
 
 type Source = "ghs" | "hrsl";
 type Cell = { lat: number; lng: number; pop: number };
@@ -49,22 +49,7 @@ const HRSL_BASE = "https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_g
 const BATCH = 5000;
 
 // ---- network: retries + byte counter (geotiff's fromUrl uses the global fetch) ----------
-let bytesFetched = 0;
-const realFetch = globalThis.fetch.bind(globalThis);
-globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const res = await realFetch(input, init);
-      if (res.status >= 500 && attempt < 6) throw new Error(`HTTP ${res.status}`);
-      return res;
-    } catch (e) {
-      if (attempt >= 6) throw e;
-      const wait = Math.min(30_000, 1000 * 2 ** attempt);
-      console.warn(`\n  network error (${(e as Error).message}); retry ${attempt}/5 in ${wait / 1000}s`);
-      await new Promise((r) => setTimeout(r, wait));
-    }
-  }
-}) as typeof fetch;
+installRetryingFetch();
 
 // ---- shared: sum a bbox window of a population raster into AGG x AGG cells --------------
 async function aggregate(img: GeoTIFFImage, bbox: BBox, agg: number): Promise<Cell[]> {
@@ -104,47 +89,12 @@ async function aggregate(img: GeoTIFFImage, bbox: BBox, agg: number): Promise<Ce
 }
 
 // ---- GHS-POP: 10° tiles, zipped; fetched into memory once per tile ----------------------
-const ghsTileCache = new Map<string, GeoTIFFImage>();
-
-function ghsTileIds(b: BBox): string[] {
-  const ids: string[] = [];
-  for (let r = Math.floor((90 - b.ymax) / 10) + 1; r <= Math.floor((90 - b.ymin) / 10) + 1; r++)
-    for (let c = Math.floor((b.xmin + 180) / 10) + 1; c <= Math.floor((b.xmax + 180) / 10) + 1; c++) ids.push(`R${r}_C${c}`);
-  return ids;
-}
-
-async function ghsTile(id: string): Promise<GeoTIFFImage> {
-  const cached = ghsTileCache.get(id);
-  if (cached) return cached;
-  const url = `${GHS_TILES}GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_${id}.zip`;
-  console.log(`  downloading ${id} into memory…`);
-  const zip = Buffer.from(await (await fetch(url)).arrayBuffer());
-  bytesFetched += zip.byteLength;
-  // Find the .tif entry via the central directory, then inflate it in memory.
-  const eocd = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
-  let p = zip.readUInt32LE(eocd + 16);
-  for (;;) {
-    if (zip.readUInt32LE(p) !== 0x02014b50) throw new Error(`No .tif in ${id}`);
-    const method = zip.readUInt16LE(p + 10), csize = zip.readUInt32LE(p + 20);
-    const nlen = zip.readUInt16LE(p + 28), xlen = zip.readUInt16LE(p + 30), clen = zip.readUInt16LE(p + 32);
-    const lho = zip.readUInt32LE(p + 42);
-    const name = zip.toString("utf8", p + 46, p + 46 + nlen);
-    if (name.endsWith(".tif")) {
-      const dataStart = lho + 30 + zip.readUInt16LE(lho + 26) + zip.readUInt16LE(lho + 28);
-      const raw = zip.subarray(dataStart, dataStart + csize);
-      const tif = method === 0 ? raw : inflateRawSync(raw);
-      const ab = tif.buffer.slice(tif.byteOffset, tif.byteOffset + tif.byteLength) as ArrayBuffer;
-      const img = await (await fromArrayBuffer(ab)).getImage();
-      ghsTileCache.set(id, img);
-      return img;
-    }
-    p += 46 + nlen + xlen + clen;
-  }
-}
-
 async function ghsCells(city: City): Promise<Cell[]> {
   const cells: Cell[] = [];
-  for (const id of ghsTileIds(city.bbox)) cells.push(...(await aggregate(await ghsTile(id), city.bbox, SOURCES.ghs.agg)));
+  for (const id of ghslTileIds(city.bbox)) {
+    const img = await zippedGeoTiff(`${GHS_TILES}GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_${id}.zip`);
+    cells.push(...(await aggregate(img, city.bbox, SOURCES.ghs.agg)));
+  }
   return cells;
 }
 
@@ -187,6 +137,6 @@ for (const slug of args) {
       })))}`;
     }
   });
-  console.log(`${city.name} [${source}]: ${cells.length.toLocaleString()} cells, ≈${Math.round(total).toLocaleString()} residents, ${((Date.now() - t0) / 1000).toFixed(0)}s, ${(bytesFetched / 1e6).toFixed(0)} MB downloaded so far`);
+  console.log(`${city.name} [${source}]: ${cells.length.toLocaleString()} cells, ≈${Math.round(total).toLocaleString()} residents, ${((Date.now() - t0) / 1000).toFixed(0)}s, ${(download.bytes / 1e6).toFixed(0)} MB downloaded so far`);
 }
 await sql.end();

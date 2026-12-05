@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 import type { ComparisonInput } from "@/lib/validation";
 import { analyseArea } from "./engine";
 import { formatPeople, position, radiusLabel } from "./insights";
-import type { Insight } from "./types";
+import type { Insight, ResidentProfile } from "./types";
 
 /** Compare 2–3 points with the same category and radius. Stores the result. */
 export async function compareLocations(input: ComparisonInput) {
@@ -37,6 +37,10 @@ export async function compareLocations(input: ComparisonInput) {
       audiences: r.metrics.audiences.map((a) => ({ slug: a.slug, name: a.name, relevance: a.relevance, value: a.value, unit: a.unit, band: a.band, reliable: a.reliable })),
       format_mix: r.metrics.format_mix.slice(0, 6),
       by_place_type: r.metrics.by_place_type,
+      resident_profile: r.metrics.resident_profile,
+      area_type: r.metrics.area_character?.band ? r.metrics.area_character.label.split(":")[0] : null,
+      built_index: r.metrics.area_character?.built_index ?? null,
+      premium_brands: r.metrics.premium.count,
     },
     insights: r.insights,
   }));
@@ -76,6 +80,7 @@ type Loc = {
     total_mapped_in_radius: number; residents_estimate: number | null; residents_reliability: "ok" | "low";
     chain_share: number | null; chain_brands: string[];
     audiences: { slug: string; name: string; relevance: "primary" | "secondary"; value: number | null; unit: "people" | "places" }[];
+    resident_profile: ResidentProfile | null; area_type: string | null; premium_brands: number;
   };
 };
 
@@ -119,6 +124,43 @@ function compareInsights(locs: Loc[], radius: number, categoryName: string, leve
       insight_type: "comparison_chains", evidence_status: "observed_fact", confidence: "medium",
       supporting_metrics: Object.fromEntries(locs.map((l) => [l.label, l.metrics.chain_share])),
       limitations: "Chains are detected from brand tags and repeated names; some may be missed.",
+    });
+  }
+
+  // Who lives here: the age groups that matter for this category, building type, premium brands.
+  // Only groups whose share actually varies within the city (see ResidentProfile.varies).
+  const focus = locs[0].metrics.resident_profile?.groups.filter((g) => g.focus && g.varies) ?? [];
+  for (const g of focus) {
+    const share = (l: Loc) => l.metrics.resident_profile?.groups.find((x) => x.slug === g.slug)?.share ?? null;
+    if (locs.some((l) => share(l) === null)) continue;
+    const sorted = [...locs].sort((a, b) => share(b)! - share(a)!);
+    if (share(sorted[0])! - share(sorted.at(-1)!)! < 0.005) continue; // under half a point apart: no real difference
+    const top = sorted[0];
+    out.push({
+      title: `Highest share of ${g.label.toLowerCase()}: ${top.label}`,
+      description: `${g.label} as a share of residents: ${locs.map((l) => `${l.label}: ${(share(l)! * 100).toFixed(1)}%`).join(", ")}.`,
+      insight_type: "comparison_age", evidence_status: "observed_fact", confidence: "medium",
+      supporting_metrics: Object.fromEntries(locs.map((l) => [l.label, share(l)])),
+      limitations: "WorldPop 2026 estimate, built from census age patterns for large areas; nearby places often share the same pattern, so differences can be small.",
+    });
+  }
+  if (locs.every((l) => l.metrics.area_type)) {
+    out.push({
+      title: "Kind of neighbourhood",
+      description: `${locs.map((l) => `${l.label}: ${l.metrics.area_type!.toLowerCase()}`).join("; ")}.`,
+      insight_type: "comparison_area_character", evidence_status: "observed_fact", confidence: "medium",
+      supporting_metrics: Object.fromEntries(locs.map((l) => [l.label, l.metrics.area_type])),
+      limitations: "From 2018 satellite-based building heights; a hint, not income data.",
+    });
+  }
+  if (locs.some((l) => l.metrics.premium_brands > 0)) {
+    const top = [...locs].sort((a, b) => b.metrics.premium_brands - a.metrics.premium_brands)[0];
+    out.push({
+      title: `Most premium brands nearby: ${top.label}`,
+      description: `Premium brand outlets within ${r}: ${locs.map((l) => `${l.label}: ${l.metrics.premium_brands}`).join(", ")}.`,
+      insight_type: "comparison_premium", evidence_status: "observed_fact", confidence: "medium",
+      supporting_metrics: Object.fromEntries(locs.map((l) => [l.label, l.metrics.premium_brands])),
+      limitations: "A hint about spending power, not income data.",
     });
   }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Map as MLMap, GeoJSONSource, Marker, MapMouseEvent, Popup } from "maplibre-gl";
 import { circle } from "@turf/turf";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -9,7 +9,8 @@ import { radiusLabel } from "@/lib/analysis/insights";
 import { term, walkMinutes } from "@/lib/plain";
 import { INPUT, LocateButton, PlaceSearch } from "../place-search";
 import { AreasPanel, HeatLegend } from "./areas-panel";
-import Results from "./results";
+import { Icon } from "./icons";
+import { Insights, Verdict, type Tab } from "./results";
 import { DEFAULT_VIEW, HEAT, humanType, REL, viewQuery, type Areas, type Biz, type City, type Focus, type Point, type Rel, type Result, type View } from "./shared";
 
 type Category = { slug: string; name: string };
@@ -20,7 +21,8 @@ const CARD = "#fffdf9";
 const RADII = [500, 1000, 2000];
 /** Open listings are thin for these, so shop counts are probably too low (coverage_notes in the database). */
 const THIN_LISTINGS = new Set(["kirana-grocery", "stationery-books", "coaching-tuition", "clothing-footwear"]);
-const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const MAP_HOST = "https://tiles.openfreemap.org/";
+const MAP_STYLE = `${MAP_HOST}styles/liberty`;
 const CONNECTION_ERROR = "We couldn't load this spot. Check your connection and try again.";
 const DRAG_PAUSE_MS = 300; // re-analyse when the pin rests this long mid-drag
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
@@ -48,7 +50,9 @@ export default function Explorer({ initial }: { initial: View }) {
   const [heatLevel, setHeatLevel] = useState<number | null>(null); // shade under the mouse
   const [hover, setHover] = useState<Focus | null>(null);
   const [selected, setSelected] = useState<Focus | null>(null);
-  const [listOpen, setListOpen] = useState(false);
+  const [tab, setTab] = useState<Tab>("overview");
+  const [showHeat, setShowHeat] = useState(false); // where competitors cluster
+  const wide = useWide();
 
   // Results are keyed by the request that produced them; loading = latest request not answered yet.
   // While loading, the previous result for the same city stays on screen (dimmed).
@@ -127,6 +131,8 @@ export default function Explorer({ initial }: { initial: View }) {
       const start = initialView.current;
       const m = new ml.Map({
         container: mapDiv.current, style: MAP_STYLE,
+        // Load the street map through our own domain (see rewrites in next.config.ts).
+        transformRequest: (url) => ({ url: url.startsWith(MAP_HOST) ? `${window.location.origin}/map/${url.slice(MAP_HOST.length)}` : url }),
         center: start.point ? [start.point.lng, start.point.lat] : [73.8567, 18.5204],
         zoom: start.point ? zoomFor(start.radius) : 11,
       });
@@ -164,6 +170,28 @@ export default function Explorer({ initial }: { initial: View }) {
         m.addLayer({ id: "radius-fill", type: "fill", source: "radius", paint: { "fill-color": "#7f9b86", "fill-opacity": 0.08 } });
         m.addLayer({ id: "radius-line", type: "line", source: "radius", paint: { "line-color": "#5e7a66", "line-width": 1.5, "line-dasharray": [2, 2] } });
 
+        // Walking-distance rings inside the circle, labelled at the top.
+        m.addSource("rings", { type: "geojson", data: EMPTY });
+        m.addLayer({ id: "rings-line", type: "line", source: "rings", filter: ["==", ["geometry-type"], "Polygon"], paint: { "line-color": "#5e7a66", "line-width": 1, "line-opacity": 0.35, "line-dasharray": [1, 3] } });
+        m.addLayer({
+          id: "rings-label", type: "symbol", source: "rings", filter: ["==", ["geometry-type"], "Point"],
+          layout: { "text-field": ["get", "label"], "text-size": 11, "text-font": ["Noto Sans Bold"], "text-allow-overlap": true },
+          paint: { "text-color": "#5e7a66", "text-halo-color": CARD, "text-halo-width": 2 },
+        });
+
+        // Where shops like yours cluster (off until switched on).
+        m.addSource("crowd", { type: "geojson", data: EMPTY });
+        m.addLayer({
+          id: "crowd", type: "heatmap", source: "crowd", layout: { visibility: "none" },
+          paint: {
+            "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 11, 30, 13, 45, 16, 80],
+            "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 11, 1, 15, 2],
+            "heatmap-opacity": 0.85,
+            "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"],
+              0, "rgba(201,138,116,0)", 0.2, "rgba(233,196,170,0.55)", 0.5, "rgba(201,138,116,0.75)", 0.8, "rgba(168,88,74,0.85)", 1, "rgba(120,52,40,0.9)"],
+          },
+        }, firstLabel);
+
         m.addSource("biz", { type: "geojson", data: EMPTY, cluster: true, clusterRadius: 40, clusterMaxZoom: 15 });
         m.addLayer({
           id: "clusters", type: "circle", source: "biz", filter: ["has", "point_count"],
@@ -193,7 +221,7 @@ export default function Explorer({ initial }: { initial: View }) {
           const biz = bizAt(e);
           if (!biz) return;
           setSelected({ biz, from: "map" });
-          setListOpen(true);
+          setTab("shops");
         });
         m.on("mousemove", "points", (e) => {
           const biz = bizAt(e);
@@ -281,6 +309,7 @@ export default function Explorer({ initial }: { initial: View }) {
     if (point) marker.current?.setLngLat([point.lng, point.lat]).addTo(m);
     else marker.current?.remove();
     (m.getSource("radius") as GeoJSONSource).setData(point ? radiusShape(point, radius) : EMPTY);
+    (m.getSource("rings") as GeoJSONSource).setData(point ? rings(point, radius) : EMPTY);
   }, [point, radius, mapReady]);
 
   // ---- drag the pin: the circle follows live, the analysis runs on pause or drop ---------
@@ -292,6 +321,7 @@ export default function Explorer({ initial }: { initial: View }) {
     const onDrag = () => {
       dragging.current = true;
       (m.getSource("radius") as GeoJSONSource).setData(radiusShape(pin.getLngLat(), radius));
+      (m.getSource("rings") as GeoJSONSource).setData(rings(pin.getLngLat(), radius));
       clearTimeout(timer);
       timer = setTimeout(commit, DRAG_PAUSE_MS);
     };
@@ -309,6 +339,20 @@ export default function Explorer({ initial }: { initial: View }) {
     bizById.current = new Map(shown.map((b) => [b.id, b]));
     (m.getSource("biz") as GeoJSONSource).setData({ type: "FeatureCollection", features: shown.map(feature) });
   }, [shown, mapReady]);
+
+  // ---- where shops like yours cluster ---------------------------------------------------
+  const competitors = useMemo(() => (point ? (result?.businesses ?? []).filter((b) => b.relationship === "direct") : []), [result, point]);
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !mapReady) return;
+    (m.getSource("crowd") as GeoJSONSource).setData({ type: "FeatureCollection", features: competitors.map(feature) });
+    const on = showHeat && competitors.length > 0;
+    m.setLayoutProperty("crowd", "visibility", on ? "visible" : "none");
+    // Fade the dots so the heat reads clearly.
+    m.setPaintProperty("clusters", "circle-opacity", on ? 0.18 : 0.7);
+    m.setPaintProperty("cluster-count", "text-opacity", on ? 0.35 : 1);
+    m.setPaintProperty("points", "circle-opacity", on ? 0.35 : 1);
+  }, [competitors, showHeat, mapReady]);
 
   // ---- highlight + popup ---------------------------------------------------------
   const focus = hover?.biz ?? selected?.biz ?? null;
@@ -338,6 +382,11 @@ export default function Explorer({ initial }: { initial: View }) {
 
   const cityName = cities.find((c) => c.slug === city)?.name ?? "the city";
   const t = term(category, categories.find((c) => c.slug === category)?.name);
+  // Third column on wide screens; under the verdict otherwise.
+  const insights = result && (
+    <Insights result={result} updating={loading} tab={tab} onTab={setTab}
+      shown={shown} active={active} hover={hover} selected={selected} onHover={hoverRow} onSelect={selectRow} />
+  );
   return (
     <div className="flex h-dvh w-full flex-col-reverse bg-paper text-sm text-ink md:flex-row">
       <aside ref={panel} className="min-h-0 flex-1 overflow-y-auto border-line bg-paper px-5 py-5 md:w-[400px] md:flex-none md:border-r">
@@ -394,21 +443,52 @@ export default function Explorer({ initial }: { initial: View }) {
           </div>
         )}
 
-        {result && (
-          <Results
-            result={result} place={place} updating={loading}
-            visible={visible} onToggleRel={(r) => { setVisible((v) => ({ ...v, [r]: !v[r] })); setSelected(null); }}
-            shown={shown} active={active} hover={hover} selected={selected}
-            listOpen={listOpen} onListOpen={setListOpen} onHover={hoverRow} onSelect={selectRow}
-          />
+        {result && point && (
+          <Verdict result={result} place={place} updating={loading}
+            visible={visible} onToggleRel={(r) => { setVisible((v) => ({ ...v, [r]: !v[r] })); setSelected(null); }} />
         )}
+        {result && point && !wide && <div className="mt-6">{insights}</div>}
       </aside>
       <div className="relative h-[42dvh] min-w-0 shrink-0 md:h-auto md:flex-1">
         <div ref={mapDiv} className="h-full w-full" />
         {areas && <HeatLegend t={t} basis={areas.basis} level={heatLevel} />}
+        {point && competitors.length > 2 && (
+          <button onClick={() => setShowHeat((s) => !s)} aria-pressed={showHeat}
+            className={`absolute left-2.5 top-2.5 flex items-center md:top-auto md:bottom-9 gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-sm transition ${showHeat ? "border-rose-deep bg-clay-wash text-rose-deep" : "border-line bg-card/95 text-ink-soft hover:text-ink"}`}>
+            <Icon name="heat" className="h-4 w-4" />{showHeat ? `Showing where ${t.many} cluster` : `Where ${t.many} cluster`}
+          </button>
+        )}
       </div>
+      {result && point && wide && (
+        <aside className="w-[400px] flex-none overflow-y-auto border-l border-line bg-paper px-5 py-4" aria-label="Details">
+          {insights}
+        </aside>
+      )}
     </div>
   );
+}
+
+/** True on screens wide enough for the third column. */
+function useWide() {
+  return useSyncExternalStore(
+    (cb) => { const q = window.matchMedia(WIDE); q.addEventListener("change", cb); return () => q.removeEventListener("change", cb); },
+    () => window.matchMedia(WIDE).matches,
+    () => true,
+  );
+}
+const WIDE = "(min-width: 1180px)";
+
+/** Labelled distance rings (and walking time) inside the search circle. */
+function rings(p: Point, radius: number): GeoJSON.FeatureCollection {
+  const steps = [250, 500, 1000, 2000].filter((r) => r <= radius && r >= radius / 2);
+  return {
+    type: "FeatureCollection",
+    features: steps.flatMap((r) => {
+      const label = `${r >= 1000 ? `${r / 1000} km` : `${r} m`} · ${walkMinutes(r)} min`;
+      const top: GeoJSON.Feature = { type: "Feature", properties: { label }, geometry: { type: "Point", coordinates: [p.lng, p.lat + r / 111_320] } };
+      return r === radius ? [top] : [radiusShape(p, r), top];
+    }),
+  };
 }
 
 const PICK_PIN = "pick-pin";
