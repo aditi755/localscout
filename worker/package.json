@@ -20,7 +20,11 @@
     "chains": "tsx src/detect-chains.ts",
     "backfill-brands": "tsx src/backfill-brands.ts",
     "area-profile": "tsx src/import-area-profile.ts",
-    "ages": "tsx src/import-ages.ts"
+    "ages": "tsx src/import-ages.ts",
+    "reclassify": "tsx src/reclassify.ts",
+    "eval-categories": "tsx src/eval-categories.ts",
+    "sample-labels": "tsx src/sample-labels.ts",
+    "test-classify": "tsx src/classify.test.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -16,7 +16,7 @@ if (!slug) throw new Error("Usage: npm run baselines -- <city-slug>");
 const city = await getCity(slug);
 
 const pts = await sql<{ t: string; sc: string | null; lat: number; lng: number }[]>`
-  select place_type t, raw_categories[1] sc, st_y(location::geometry) lat, st_x(location::geometry) lng from businesses where city_id = ${city.id}`;
+  select place_type t, case when place_type = coalesce(source_place_type, place_type) then raw_categories[1] end sc, st_y(location::geometry) lat, st_x(location::geometry) lng from businesses where city_id = ${city.id}`;
 const audiences = await sql<{ slug: string; place_types: string[] }[]>`select slug, place_types from audience_groups where cardinality(place_types) > 0`;
 if (pts.length < 100) throw new Error(`Only ${pts.length} businesses in ${slug}; import first`);
 const rels = await sql<{ id: string; slug: string; place_type: string; rel: string }[]>`

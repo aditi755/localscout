@@ -1,0 +1,1802 @@
+[
+ {
+  "category": "cafe-restaurant",
+  "name": "Sai Palace",
+  "source_category": "vegetarian_restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "4caf027f-c053-408b-bda8-2ba3f6142bdc",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "The Happy Hippy Cafe",
+  "source_category": "cafe",
+  "locality": "Pune",
+  "source_place_type": "cafe",
+  "source_record_id": "f297d011-2d5d-4bae-aae6-56ca0a31379c",
+  "truth": "cafe",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Banjara Bar and restaurant",
+  "source_category": "indian_restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "19c7f030-7806-47d5-a0ac-b37252061144",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Hotel Dwarka",
+  "source_category": "indian_restaurant",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "restaurant",
+  "source_record_id": "22f8f0d5-2b7e-4a8a-9fa7-43963ab594ec",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Rassi Se Pure Veg",
+  "source_category": "restaurant",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "restaurant",
+  "source_record_id": "efd2c07c-185f-4d05-9081-ba971f75a1a5",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Super Gold Bakery",
+  "source_category": "bakery",
+  "locality": "Pune",
+  "source_place_type": "bakery",
+  "source_record_id": "73bceb13-79d3-4f21-8f33-25c640c611a5",
+  "truth": "bakery",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Nation Restaurant",
+  "source_category": "restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "34b8d624-30af-464d-8597-60a0bc5ecb18",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "New Afghan Zaika Restaurant",
+  "source_category": "afghani_restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "a23f2a36-d3dc-43fe-9055-d3ddf5757f8c",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Cafe Coffee Day",
+  "source_category": "cafe",
+  "locality": "Pune",
+  "source_place_type": "cafe",
+  "source_record_id": "e50652fe-0778-436d-920e-6ceebe3af44d",
+  "truth": "cafe",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Shree Achyutam Dining Hall",
+  "source_category": "indian_restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "3c3ad281-5f11-41a3-a4e0-1f0b1ac07077",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Lucknow Meri Jaan",
+  "source_category": "indian_restaurant",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "restaurant",
+  "source_record_id": "ef9e6ba3-a2a7-4fd2-a8d5-f4407812851e",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Siam Cafe - Thai Food",
+  "source_category": "thai_restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "61f41226-8149-42be-9e08-416d8fa5158d",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Caramella's Cakes and Cafe",
+  "source_category": "bakery",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "bakery",
+  "source_record_id": "c7c211a4-1355-45ee-a6e7-6894163b719f",
+  "truth": "bakery",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Red Card Restaurant, Bhandarkar road, Pune",
+  "source_category": "indian_restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "986a966f-cb76-4c81-81f2-ddcf77fb8e39",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "R Bhagat Tarachand",
+  "source_category": "vegetarian_restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "f7801476-59f1-40c1-897c-0f3b71d0526f",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "SD Café",
+  "source_category": "cafe",
+  "locality": "Pune",
+  "source_place_type": "cafe",
+  "source_record_id": "a46fc397-3cd0-4cd4-b78e-9f433c596557",
+  "truth": "cafe",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Royal Treat Cafe",
+  "source_category": "cafe",
+  "locality": "Pune",
+  "source_place_type": "cafe",
+  "source_record_id": "d59c72f7-6d41-4252-8a75-bc3785c3e81b",
+  "truth": "cafe",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Eskopop",
+  "source_category": "bakery",
+  "locality": "Pune",
+  "source_place_type": "bakery",
+  "source_record_id": "7f2f0b63-646e-4c1b-afb5-b6b1076d7c8d",
+  "truth": "dessert_shop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Golden Chopsticx",
+  "source_category": "indian_restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "c7ac5897-900d-4a6b-9d78-a73484be3efa",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "cafe-restaurant",
+  "name": "Indigo Delicatessen",
+  "source_category": "restaurant",
+  "locality": "Pune",
+  "source_place_type": "restaurant",
+  "source_record_id": "828c0b05-2f54-480c-be8c-13fb5d15857b",
+  "truth": "restaurant",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Health Care Nurses Bureau",
+  "source_category": "nursing",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "clinic",
+  "source_record_id": "f58e0db2-148a-4c97-92ee-fde770164bd7",
+  "truth": "unclassified",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Daffodill's Children's Dental Care",
+  "source_category": "pediatric_dentistry",
+  "locality": "Haveli",
+  "source_place_type": "clinic",
+  "source_record_id": "90d96ed6-e2a4-4467-bdc6-9ead1a55551b",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Baby Friend Clinic",
+  "source_category": "outpatient_care_facility",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "fd76235b-2ea4-4246-8738-d609645010e5",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Dr. Raut Clinic",
+  "source_category": "outpatient_care_facility",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "1286d474-7e2b-4749-84a3-8e835754a436",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Dr. Madhuri Lokapur",
+  "source_category": "pain_management",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "a3abcffb-0003-4cab-81a9-ca677f0c773e",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Vyana Ayurveda and Panchakarma Centre",
+  "source_category": "naturopathic_medicine",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "12c3a80c-f89c-4b3b-a236-ca16395a2dd7",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Sarode EyeCare",
+  "source_category": "optometry",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "d149f6b2-d626-4bac-98ca-53f2bede3b4e",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Shourya Dental Clinic",
+  "source_category": "doctors_office",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "51f8ee8f-770d-43f0-9172-e242c0cc1660",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Dr. Sachin Hingmire",
+  "source_category": "orthopedics",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "3169cc33-735c-48ca-81df-d69414143666",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Shalaka Shintre Shimpi",
+  "source_category": "prenatal_and_perinatal_care",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "16a92cab-0c55-4f2c-8a07-edabdfdaa4eb",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Ajna Wellness",
+  "source_category": "naturopathic_medicine",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "1e4ea427-2f4f-4893-a773-ec882326f75d",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "32 Pearls Dental Clinic",
+  "source_category": "general_dentistry",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "clinic",
+  "source_record_id": "801d0930-d25a-4581-848e-412afbee53b9",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Diya Dental Clinic",
+  "source_category": "dental_clinic",
+  "locality": "Haveli",
+  "source_place_type": "clinic",
+  "source_record_id": "cb7a92fe-227b-4309-9144-a60e07dbf856",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Aastha Healthcare for Mother and Child",
+  "source_category": "reproductive_perinatal_and_womens_care",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "9d93ab99-6086-4dc4-ae35-86eee871db4c",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Dr. Akash Yadav - Oculoplastic Surgeon in Pune",
+  "source_category": "optometry",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "23c7cd7a-4981-414d-9111-a7b309cb4126",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Dental and Orthodontic Care",
+  "source_category": "dental_clinic",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "8151571b-ad76-493c-a3ac-963b8d78b1e9",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Dr Sonal Patil - Gynecologist Near Me | Infertility/MTP Doctor/Lady Gynecologist in Pimple Saudagar | Rahatani | Pune",
+  "source_category": "obstetrics_and_gynecology",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "clinic",
+  "source_record_id": "c01f02d0-d7dd-4674-81a0-e686a1b7198a",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Smile Craft Multispeciality Dental Clinic (Dr. Prachi Ashtikar Suryawanshi)",
+  "source_category": "general_dentistry",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "f11658e6-ddfa-415f-a5a2-b43970451ca9",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Vetcorr Biolabs Pvt. Ltd.",
+  "source_category": "laboratory_testing",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "diagnostic_centre",
+  "source_record_id": "ca093232-b9c0-439b-8d70-9b72c4c89cb6",
+  "truth": "unclassified",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clinic-diagnostic",
+  "name": "Madhavbaug Sinhgad Road clinic",
+  "source_category": "cardiology",
+  "locality": "Pune",
+  "source_place_type": "clinic",
+  "source_record_id": "71d2bf24-b6ad-40fe-a760-f66133c276ee",
+  "truth": "clinic",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Fashionista Trends",
+  "source_category": "mens_clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "43490192-308c-46ba-91af-e5c940caaf33",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Puma , Jack & Jones Exclusive store Chinchwad Pune",
+  "source_category": "mens_clothing_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "clothing_store",
+  "source_record_id": "7219559b-369f-4136-98fc-4c5b8b596429",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Swai Creations",
+  "source_category": "fashion_boutique",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "boutique",
+  "source_record_id": "ec78b90f-b91a-4e7f-a337-a1c6daa849c6",
+  "truth": "boutique",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Armani Exchange",
+  "source_category": "clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "42dfede0-b9df-432a-9222-ad9623b77f32",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "CX collection",
+  "source_category": "clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "d208586f-7d61-42b9-8e9e-ef15f1f7744a",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Tareef Premium Wedding Wear",
+  "source_category": "clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "4b336134-be84-4246-9af0-05570dcd786a",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Shree ambe garment nigdi",
+  "source_category": "clothing_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "clothing_store",
+  "source_record_id": "de7839e5-eafb-4667-a47c-4546a6f2ecf4",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Brooks Shoes Pune",
+  "source_category": "shoe_store",
+  "locality": "Pune",
+  "source_place_type": "footwear_store",
+  "source_record_id": "f09ad48b-4d5e-4cf1-9ef0-b6875486e85c",
+  "truth": "footwear_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Eva Boutique & Tailoring",
+  "source_category": "fashion_boutique",
+  "locality": "Pune",
+  "source_place_type": "boutique",
+  "source_record_id": "eac7de00-202e-49b5-b967-e46a1af2cb99",
+  "truth": "boutique",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Pratima Silks",
+  "source_category": "womens_clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "2127492e-43ae-4889-aa27-567f7a279e09",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Riddhi Collection",
+  "source_category": "womens_clothing_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "clothing_store",
+  "source_record_id": "49cbc384-3dba-4820-900f-04465751e7ff",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Max Fashion",
+  "source_category": "clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "63e76939-16fc-4e02-b26f-568dfe08249c",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Lifestyle",
+  "source_category": "clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "52c30718-56f9-4844-99e5-791cd38990f9",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Vaani Sarees",
+  "source_category": "womens_clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "da7ef893-89ce-4a97-a3a1-d7ba9604dc3f",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Nikita Lingerie and Lady Wear",
+  "source_category": "lingerie_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "clothing_store",
+  "source_record_id": "1179242d-e223-4f0f-b2f9-d2f58add75f0",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Soch",
+  "source_category": "womens_clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "e3ca55f3-8604-400a-9bd4-a427482a6ecf",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Royal Collection",
+  "source_category": "mens_clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "85b354ce-84bb-4bd5-8549-8d30ce3acabd",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Cotton Culture",
+  "source_category": "designer_clothing",
+  "locality": "Pune",
+  "source_place_type": "boutique",
+  "source_record_id": "468e9462-333a-4170-9fa3-3a0a75050c89",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "+That Bhari Fancy Sarees, Pune",
+  "source_category": "womens_clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "1d951310-2fad-4342-9a1e-aadd3d3dfb18",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "clothing-footwear",
+  "name": "Night Shadows",
+  "source_category": "womens_clothing_store",
+  "locality": "Pune",
+  "source_place_type": "clothing_store",
+  "source_record_id": "7378b404-15db-4f03-a79f-6836a8bcec36",
+  "truth": "clothing_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Zila Parishad Primary School Pisoli",
+  "source_category": "education",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "1492d91a-9890-42a2-bf50-8b6993134511",
+  "truth": "school",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Baal Ganit Tadnya - बालगणित तज्ञ - Proactive Abacus",
+  "source_category": "education",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "0e4a0b85-e8f3-460c-b523-56c6c112be7c",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Maths Tuition Classes - Cuemath",
+  "source_category": "tutoring_service",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "d62d8683-b10c-4344-bc18-bbdd3e9473c7",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Why Inspiring English Speaking Centre",
+  "source_category": "language_school",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "bb79fcfe-475b-4321-817e-416e6f3be09f",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Protek Solutions",
+  "source_category": "computer_coaching",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "4f6cc579-fd1c-4793-be1b-c52708511cc8",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "AM Overseas Education Consultancy",
+  "source_category": "educational_service",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "8fd2adda-186b-4290-9e2d-9fb266bd8ff0",
+  "truth": "unclassified",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "MindChangers Academy",
+  "source_category": "test_preparation",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "b35026bc-9fe7-46ea-92d6-8611ce915a1f",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Bridge Sang",
+  "source_category": "education",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "548e5ccc-a373-4cdc-bce5-88ce3cc80dac",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Kendriya Vidyalaya",
+  "source_category": "education",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "0ac2c9fa-2309-4fdc-b4f2-53430d7be9be",
+  "truth": "school",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Math Tuition Classes Cuemath",
+  "source_category": "tutoring_service",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "21238e2a-d63e-4857-9223-aa04811f0ca1",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "The Tree House",
+  "source_category": "education",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "8bbc725b-4238-429c-a93e-1df8a9bd42d8",
+  "truth": "school",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Enjoy Maths in Sonali Patil's Academy",
+  "source_category": "tutoring_service",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "b16453c4-6fb3-4bc4-a25a-568e3e1c4ed4",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Vsmart Academy",
+  "source_category": "educational_service",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "354b0a3f-a2f3-40c1-9c93-04f3ceb25643",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Shree Classes",
+  "source_category": "tutoring_service",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "c75a7e6e-84f1-43b6-894d-f309e8d07142",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Apex classes",
+  "source_category": "tutoring_service",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "702d0aca-8b70-4e05-bfcd-583aad5fc834",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Math Tuition Classes Cuemath",
+  "source_category": "tutoring_service",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "9e47c0c5-d43b-411f-a97c-6d9e8194b6ed",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Ms-Cit-Khirid Computer Classes",
+  "source_category": "education",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "4b8b8785-57b4-4243-b2d1-cf3372dd295a",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "ICE GATE Institute, Akurdi",
+  "source_category": "education",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "a96b1277-140c-4800-9969-340272328911",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Dheeraj Academy",
+  "source_category": "educational_service",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "77b5a8d6-d23c-4b39-a3a8-5ed61bd65cc3",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "coaching-tuition",
+  "name": "Pioneer Technical Training Centre Pvt. Ltd.",
+  "source_category": "educational_service",
+  "locality": "Pune",
+  "source_place_type": "coaching_centre",
+  "source_record_id": "082b9652-aa2e-4658-813d-c984fbebfe33",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Gary Kirsten Cricket India",
+  "source_category": "fitness_trainer",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "6bb0017e-4a0f-4d87-bc9e-1f41044b171f",
+  "truth": "sports_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Unique Classes",
+  "source_category": "fitness_trainer",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "gym",
+  "source_record_id": "6d9ea785-73eb-463c-b83a-07f964ae1826",
+  "truth": "coaching_centre",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Xtrim Fitness",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "e657e5ef-4a7a-4495-9e4e-090b6dbd9f8c",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "My Coach Gymnasium",
+  "source_category": "gym",
+  "locality": "Haveli",
+  "source_place_type": "gym",
+  "source_record_id": "ded7a926-5531-4aa1-ac94-53f34f067116",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "S K Health Club",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "811192eb-555a-4a9b-9dbc-23313996f0ac",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Ladies Fit",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "3a2f2b60-13c2-41b5-a86f-988ccbc6d380",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Nitrro Gym",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "489fa5be-7aa2-4084-85aa-ac4c86635d08",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "24K Fitness",
+  "source_category": "gym",
+  "locality": "Hinjawadi",
+  "source_place_type": "gym",
+  "source_record_id": "6ac6ba95-395e-4e1c-8d74-3caa77b54d61",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Chaitanya Health Club",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "fb6687e1-0054-472a-9e51-de4901a1d9f3",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Aura fitness & wellness club",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "af4d3a25-7e12-460b-89f5-7f2b6e864760",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Talwalkar's HiFi Gym",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "c8d00365-c966-43d4-86fd-b7725eb5e279",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Right Time Fitness",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "da2eca4c-1991-4ba0-be5c-a5df3ff30a5e",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "M.K.Fitness Club",
+  "source_category": "gym",
+  "locality": "Mulshi",
+  "source_place_type": "gym",
+  "source_record_id": "6e98f081-9508-4408-94ed-0ee1a316e8ab",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Gym World",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "df9d0d27-2283-4b94-bfd9-b2b7f4d6a0b0",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "MD fitness club | Bhosari",
+  "source_category": "gym",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "gym",
+  "source_record_id": "e2a4e513-27d0-4718-89ea-feffd766ec92",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "K6 Fitness Studio",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "663ebea1-9bd6-4bf2-a9e9-e8ecae13b3ae",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Aim Fitness",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "b556d949-51b1-438d-be2f-e62e8f9be361",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "C-FIT BR",
+  "source_category": "gym",
+  "locality": "Hinjawadi",
+  "source_place_type": "gym",
+  "source_record_id": "0356d705-a24b-45f8-8668-a1e1eea0f1da",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "BOdy Master Gym And Fitness Center",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "3cc863d5-528c-445b-b638-6e4975948d0d",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "gym-fitness",
+  "name": "Talwalkars Fitness Fellowship",
+  "source_category": "gym",
+  "locality": "Pune",
+  "source_place_type": "gym",
+  "source_record_id": "27d522fc-7a66-4152-a6f2-589e873e790d",
+  "truth": "gym",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Jayhanuman Market",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "09cc5a00-b258-4b53-af3b-8a8076746287",
+  "truth": "grocery_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Jhulelal Dryfruits and Spices",
+  "source_category": "grocery_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "grocery_store",
+  "source_record_id": "696c8b71-1542-429e-a0e8-63425833241a",
+  "truth": "grocery_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Nandan Dairy",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "a8ea770b-5437-42ff-8199-214a697fdb5a",
+  "truth": "dairy_shop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Bhavana Foods",
+  "source_category": "grocery_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "grocery_store",
+  "source_record_id": "fe1b28f1-34b1-46f0-95ee-669d8ad55ac7",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Datta Market",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "bfa3a2d7-14ce-4939-9102-3c0e424fa94d",
+  "truth": "grocery_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "M/s P. Y. Vaidya (Samarth Foods)",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "9439c50b-be1f-44e1-a256-e40c1cc2964a",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "RadheKrishna Deewana supermarket",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "b9223acc-fd0a-4639-9cfd-69fa48c3511f",
+  "truth": "supermarket",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Amrale dairy",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "be5e7523-6417-421e-8f6b-9dc01a7054e8",
+  "truth": "dairy_shop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "JMART Super Shopee",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "4d886938-b235-47be-b052-112dc843f042",
+  "truth": "supermarket",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Patanjali Chikitsalaya",
+  "source_category": "indian_grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "4121df56-ad35-47bc-aa89-53a867c2fefe",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Patanjali Chikitsalay",
+  "source_category": "indian_grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "9f7438d0-bca1-4468-b28d-7221bb44bca9",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Joglekar Enterprises",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "f39e30a8-726f-4978-a760-c200397631be",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Sirvi Fresh Mart",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "1b0b7d03-7956-43a0-845d-06760722761e",
+  "truth": "grocery_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Chandrabhaga Corner",
+  "source_category": "grocery_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "grocery_store",
+  "source_record_id": "7830cbfc-2927-49bb-a727-acb84d06cef5",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Rich N Fresh",
+  "source_category": "organic_grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "424f8926-3a98-4e7a-b842-79c955d3cdb1",
+  "truth": "grocery_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Patanjali Arogya Kendra",
+  "source_category": "indian_grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "999039b3-86d5-4797-a93c-39df1b39787b",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Vishwas Mart",
+  "source_category": "grocery_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "grocery_store",
+  "source_record_id": "481fb751-9ba8-46bb-993e-27c99a401ba0",
+  "truth": "grocery_store",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Shivamrut Distributors",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "6eb08e2a-9195-465f-b74b-7749fa50aeba",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Big Foodz Supermart",
+  "source_category": "grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "9f7be1ab-8e49-464a-b943-04b55fd6495f",
+  "truth": "supermarket",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "kirana-grocery",
+  "name": "Swad Food Products",
+  "source_category": "organic_grocery_store",
+  "locality": "Pune",
+  "source_place_type": "grocery_store",
+  "source_record_id": "37c57b99-dd68-45b5-a7b0-1e33421ef5ec",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Genericart Medicine Store",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "1dfec8ac-41cf-4a6a-afef-ead18364c4f2",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Sri Datta Ayurved",
+  "source_category": "medical_supply_store",
+  "locality": "Pune",
+  "source_place_type": "medical_store",
+  "source_record_id": "dd49c3b7-4273-4f49-aa70-3a7f3d24911b",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "LOTUS Medical",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "f4edd302-a30b-4f11-b2b7-cd2a6da4757b",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Gaurav Chemist",
+  "source_category": "medical_supply_store",
+  "locality": "Pune",
+  "source_place_type": "medical_store",
+  "source_record_id": "deea2645-759f-4c76-9bb2-759d343e1149",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "All Be Well Chemist and Druggist",
+  "source_category": "medical_supply_store",
+  "locality": "Pune",
+  "source_place_type": "medical_store",
+  "source_record_id": "69789d62-725c-4c62-a133-91dcf047e1bc",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Apollo Pharmacy Manthesh Nagar Belgaum",
+  "source_category": "pharmacy",
+  "locality": "Belgaum",
+  "source_place_type": "pharmacy",
+  "source_record_id": "ea30a350-32af-4524-9476-2dce29f7a8f6",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "धानोरी स्वस्त औषधी सेवा - जेनेरिक मेडिसिन स्टोअर्स",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "bd619886-2d5f-47a3-9195-f1a19627fcf8",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Masiha Medical and Distributor",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "87b102ef-b4fe-454c-8dc0-a8ee583d293b",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "jeevan medical",
+  "source_category": "pharmacy",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "pharmacy",
+  "source_record_id": "881a76e8-6153-4c73-bac7-2cac4186afaf",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Davaindia Generic Pharmacy",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "d1321fee-2dd1-49c7-97b2-938c02ab7296",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Shiv Generic Medicine Pharmacy",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "58a2fc09-4ab1-415a-9733-6a5633e6bbc0",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Genericart Medicine Store",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "627730ed-b154-4b6c-99b7-41bf7aba7f90",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Prime Medico",
+  "source_category": "medical_supply_store",
+  "locality": "Pune",
+  "source_place_type": "medical_store",
+  "source_record_id": "0f2cc643-9d1a-496a-8f09-43f155dd7033",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Winspire Generic Medicine Stores",
+  "source_category": "medical_supply_store",
+  "locality": "Pune",
+  "source_place_type": "medical_store",
+  "source_record_id": "f0f62c1c-662c-47f1-89be-7c46db37c2a2",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Mediplus Chemist and Druggist",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "1bdb8b76-5467-4eac-a1e2-0cddde206648",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Jiven Medical",
+  "source_category": "medical_supply_store",
+  "locality": "Pune",
+  "source_place_type": "medical_store",
+  "source_record_id": "5ea8793f-85d9-4caa-81e7-05ab737b58bc",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Krishna Medicals",
+  "source_category": "medical_supply_store",
+  "locality": "Pune",
+  "source_place_type": "medical_store",
+  "source_record_id": "f4b71895-53a2-4e60-b697-feb48ed012cc",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Vithai Medicals",
+  "source_category": "pharmacy",
+  "locality": "Pune",
+  "source_place_type": "pharmacy",
+  "source_record_id": "dc733833-3810-41e7-aab5-8d15cefa43d7",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Apurva Medical",
+  "source_category": "medical_supply_store",
+  "locality": "Pune",
+  "source_place_type": "medical_store",
+  "source_record_id": "a5183bb4-4dd3-4985-97e5-6f6b01b99da4",
+  "truth": "pharmacy",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "pharmacy",
+  "name": "Elca Labs",
+  "source_category": "medical_supply_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "medical_store",
+  "source_record_id": "cef2ac04-d007-404a-86cf-b0c863d00961",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Beauty Spot by Ahling",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "9234d0ce-fe04-49a7-af0b-ce9b2a73a488",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Scissors & Razors unisex Salon",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "d36010a9-bc4e-4266-85ba-aeeb12144f26",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Cut&Style",
+  "source_category": "hair_stylist",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "e0c13e89-76df-42b8-8a82-37eb49cd01bc",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Goldcrest salon",
+  "source_category": "beauty_salon",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "salon",
+  "source_record_id": "1e0d60a2-c684-4bdb-9df2-599017132e05",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Look Well Beauty Salon | Saraswati kumbhar | Hadapsar",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "70456d50-0a94-4cf5-b82c-c17a58d90b53",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Royal Salon",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "f89b55bb-8944-4671-a3b6-a706cd7849c1",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Salon Kunal",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "293b3c19-37fc-4d20-8b6a-8f3cb3913105",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Glorious Beauty Salon",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "46efe35f-3ec9-41b5-835e-171e6857a442",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "New look men's poraler",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "333b91f4-41bb-4a91-af4b-9bc2191487c4",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Rapunzel Unisex",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "5dac62ef-9bad-4804-8047-656be4dfbd6e",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Mirror Beauty Salon",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "a1b4565c-b35a-4034-9578-dfa283509462",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Serenity - Hair & Beaute",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "d4b98f17-8d63-41aa-969f-bd5d3e474f1a",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Siddhi Unisex Salon and Spa",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "8a127422-9c0a-4aa2-92d9-cdd2e41efe51",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Revins",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "817d0518-0912-4b93-b6a8-83ac3222a25c",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Elite Family Salon",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "3de4fd0c-52cb-4af3-b994-8a02fdb238a9",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Deepa Bhujbal Makeup Studio & Academy",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "aef4e08c-466f-4130-b992-e3f14237cc9e",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "BABA Parlour",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "a06a92f2-609f-41d7-ab97-f8085cd05aef",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "MOJO",
+  "source_category": "beauty_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "07dc0550-4091-4372-9cbe-41b0bd76c71f",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Studs Exclusive Salon and Parlour",
+  "source_category": "barber",
+  "locality": "Pune",
+  "source_place_type": "barber",
+  "source_record_id": "5a650336-3a57-49c1-b7ba-187ea42a56e2",
+  "truth": "barber",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "salon-personal-care",
+  "name": "Sassy U by suzane",
+  "source_category": "hair_salon",
+  "locality": "Pune",
+  "source_place_type": "salon",
+  "source_record_id": "1314c07e-81f7-4b93-80be-7360e27431d1",
+  "truth": "salon",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "The Word Bookshop",
+  "source_category": "bookstore",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "52cb2971-49cc-40af-8207-4f899cb57a7c",
+  "truth": "bookshop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Crossword Bookstores",
+  "source_category": "bookstore",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "910b0e71-ad4d-43a3-8d08-a201396eb3e7",
+  "truth": "bookshop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Sai Book Centre",
+  "source_category": "bookstore",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "d5fef5c1-b30f-49d9-a985-8ed7cea10842",
+  "truth": "bookshop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Read and Brew The Bookstore Cafe",
+  "source_category": "bookstore",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "bookshop",
+  "source_record_id": "e963da56-78ab-424f-bf7e-2c42b215aa89",
+  "truth": "bookshop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Pai PoojaGhar",
+  "source_category": "bookstore",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "bookshop",
+  "source_record_id": "11e62db5-ed46-4eeb-a1d8-151b057d6c11",
+  "truth": "unclassified",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Gujar Bandhu Granth Bhandar",
+  "source_category": "bookstore",
+  "locality": "Khed",
+  "source_place_type": "bookshop",
+  "source_record_id": "855f7733-0b28-4a17-9594-80bb58c4ae8b",
+  "truth": "bookshop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Maruti International Packers and Movers",
+  "source_category": "packing_supply_store",
+  "locality": "Pune",
+  "source_place_type": "stationery_shop",
+  "source_record_id": "56052768-c273-4519-806e-4a66631a4f0e",
+  "truth": "unclassified",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Goels Computer Hut",
+  "source_category": "bookstore",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "89191f5f-c153-40e8-af16-f579ccf5b715",
+  "truth": "unclassified",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Geeta Stationers",
+  "source_category": "office_supply_store",
+  "locality": "Pune",
+  "source_place_type": "stationery_shop",
+  "source_record_id": "22908a90-12ac-4539-809c-3ab4b5f084ee",
+  "truth": "stationery_shop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Refill24x7",
+  "source_category": "video_game_store",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "bookshop",
+  "source_record_id": "bc8bd508-5670-4005-99f2-51bdb0c5b567",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Booktales",
+  "source_category": "bookstore",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "82a06e22-6e60-4b5f-a24c-2db74050fd4e",
+  "truth": "bookshop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Battleground gaming zone",
+  "source_category": "video_game_store",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "404aba3f-5e8a-4203-b51f-9b339d1ef5c1",
+  "truth": "unclassified",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "SMAAASH",
+  "source_category": "video_game_store",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "43653899-6d78-4e76-898a-e5425e30b1be",
+  "truth": "unclassified",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Prince Nx",
+  "source_category": "bookstore",
+  "locality": "Pimpri-Chinchwad",
+  "source_place_type": "bookshop",
+  "source_record_id": "e4f4f166-5b6f-4ef7-866d-5e2c5de2ebdf",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Shri Krishna Papers",
+  "source_category": "office_supply_store",
+  "locality": "Pune",
+  "source_place_type": "stationery_shop",
+  "source_record_id": "381a50c8-c301-40fb-8b06-c4bd37120404",
+  "truth": "stationery_shop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Stationery Emporium",
+  "source_category": "bookstore",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "53d0f11e-59ce-4115-a179-98ebf3c29ab0",
+  "truth": "stationery_shop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Shivshakti Book Center",
+  "source_category": "bookstore",
+  "locality": "Haveli",
+  "source_place_type": "bookshop",
+  "source_record_id": "4760c675-ab08-4db8-8338-dc1d77c56188",
+  "truth": "bookshop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Pustakwale",
+  "source_category": "bookstore",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "e9743efb-eca8-4959-86ea-9349c8ee67b0",
+  "truth": "bookshop",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "Rajyog Agency",
+  "source_category": "office_supply_store",
+  "locality": "Pune",
+  "source_place_type": "stationery_shop",
+  "source_record_id": "f5d9e09b-88bf-4125-ba73-c53c4e69238f",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ },
+ {
+  "category": "stationery-books",
+  "name": "L. Bhagwandas and Co",
+  "source_category": "bookstore",
+  "locality": "Pune",
+  "source_place_type": "bookshop",
+  "source_record_id": "85bbf018-0da4-4f01-b177-4b1cc7fe2298",
+  "truth": "unsure",
+  "labelled_by": "claude (from name + source category; review)"
+ }
+]

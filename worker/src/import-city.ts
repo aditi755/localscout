@@ -6,6 +6,8 @@ import { sql } from "./db/sql.ts";
 import { latestRelease, placeFilesFor } from "./overture/release.ts";
 import { streamPlaces, type Stats } from "./overture/stream-places.ts";
 import { cleanText, metresBetween, normalizeName, normalizePhone, normalizeWebsite } from "./normalize.ts";
+import { classify } from "./classify.ts";
+import { refreshCityCoverage } from "./db/coverage.ts";
 
 const MIN_CONFIDENCE = 0.2;
 const DEDUP_RADIUS_M = 60;
@@ -31,6 +33,8 @@ for (const r of mapRows) {
   else anyLevel.set(r.source_category, r.place_type);
 }
 const groupOf = new Map((await sql`select slug, "group" from place_types`).map((r) => [r.slug, r.group] as const));
+
+const overrides = new Map((await sql`select source_record_id, place_type, note from category_overrides where source_name = ${SOURCE}`).map((r) => [r.source_record_id, r] as const));
 
 function mapCategory(primary: string | null, hierarchy: string[]): string | null {
   if (primary) {
@@ -63,6 +67,7 @@ function isSameBusiness(a: Rec, b: Rec): boolean {
 // ---- stream + normalize + dedup -------------------------------------------
 type Rec = {
   id: string; name: string; normalized_name: string; place_type: string; raw_categories: string[];
+  source_place_type: string; category_confidence: number; category_method: string; category_reason: string;
   lat: number; lng: number; address: string | null; locality: string | null;
   website: string | null; phone: string | null; confidence: number; updated: string | null;
   brand_name: string | null; brand_wikidata: string | null;
@@ -94,14 +99,23 @@ try {
       if (p.operating_status && p.operating_status !== "open") { counters.closed++; continue; }
 
       const hierarchy: string[] = p.taxonomy?.hierarchy ?? [];
-      const placeType = mapCategory(p.taxonomy?.primary ?? null, hierarchy);
-      if (!placeType) { counters.unmapped++; continue; }
+      const sourcePlaceType = mapCategory(p.taxonomy?.primary ?? null, hierarchy);
+      if (!sourcePlaceType) { counters.unmapped++; continue; }
+      // Check the source category against the name (classify.ts); manual overrides win.
+      const primaryCat: string | null = p.taxonomy?.primary ?? null;
+      const ov = overrides.get(p.id);
+      const cls = ov
+        ? { placeType: ov.place_type, confidence: 1, method: "override", reason: ov.note ?? "manual correction" }
+        : classify({ name, sourcePlaceType, sourceCategory: primaryCat,
+            sourceMatchedDirectly: !!primaryCat && (anyLevel.has(primaryCat) || primaryOnly.has(primaryCat)) });
+      const placeType = cls.placeType;
 
       const lat = (p.bbox.ymin + p.bbox.ymax) / 2, lng = (p.bbox.xmin + p.bbox.xmax) / 2;
       const addr = p.addresses?.[0];
       const updated = (p.sources ?? []).map((s: any) => s.update_time).filter(Boolean).sort().at(-1) ?? null;
       const rec: Rec = {
-        id: randomUUID(), name, normalized_name: normalizeName(name), place_type: placeType,
+        id: randomUUID(), name, normalized_name: normalizeName(name), place_type: placeType, source_place_type: sourcePlaceType,
+        category_confidence: cls.confidence, category_method: cls.method, category_reason: cls.reason,
         raw_categories: [p.taxonomy?.primary, ...(p.taxonomy?.alternates ?? [])].filter(Boolean),
         lat, lng, address: cleanText(addr?.freeform), locality: cleanText(addr?.locality),
         website: normalizeWebsite(p.websites?.[0]), phone: normalizePhone(p.phones?.[0]),
@@ -144,6 +158,8 @@ try {
       const chunk = all.slice(i, i + BATCH);
       await tx`insert into businesses ${tx(chunk.map((r) => ({
         id: r.id, city_id: city.id, name: r.name, normalized_name: r.normalized_name, place_type: r.place_type,
+        source_place_type: r.source_place_type, category_confidence: r.category_confidence,
+        category_method: r.category_method, category_reason: r.category_reason,
         raw_categories: r.raw_categories, location: `SRID=4326;POINT(${r.lng} ${r.lat})`,
         address: r.address, locality: r.locality, website: r.website, phone: r.phone,
         confidence: r.confidence, last_seen_at: r.updated, brand_name: r.brand_name, brand_wikidata: r.brand_wikidata,
@@ -158,24 +174,7 @@ try {
     console.log();
 
     // ---- coverage stats ---------------------------------------------------
-    await tx`delete from coverage_stats where city_id = ${city.id} and area_identifier = 'city'`;
-    await tx`
-      insert into coverage_stats (city_id, business_category_id, place_type, area_identifier, total_records, valid_records,
-                                  duplicate_records, records_with_coordinates, coverage_status, dataset_release)
-      select ${city.id}, null, b.place_type, 'city', count(*) + coalesce(sum(sr.extra), 0), count(*), coalesce(sum(sr.extra), 0), count(*),
-             case when count(*) >= 200 then 'good' when count(*) >= 50 then 'partial' else 'limited' end, ${release}
-      from businesses b
-      left join (select business_id, count(*) - 1 as extra from source_records group by business_id) sr on sr.business_id = b.id
-      where b.city_id = ${city.id}
-      group by b.place_type`;
-    await tx`
-      insert into coverage_stats (city_id, business_category_id, area_identifier, total_records, valid_records, records_with_coordinates, coverage_status, dataset_release)
-      select ${city.id}, cr.business_category_id, 'city', count(b.id), count(b.id), count(b.id),
-             case when count(b.id) >= 200 then 'good' when count(b.id) >= 50 then 'partial' else 'limited' end, ${release}
-      from category_relationships cr
-      left join businesses b on b.place_type = cr.related_place_type and b.city_id = ${city.id}
-      where cr.relationship_type = 'direct'
-      group by cr.business_category_id`;
+    await refreshCityCoverage(tx, city.id, release);
     await tx`update cities set last_data_refresh = now(), coverage_status = 'partial', updated_at = now() where id = ${city.id}`;
     await tx`update dataset_imports set status = 'completed', finished_at = now(), records_read = ${counters.read},
              records_imported = ${all.length}, records_merged = ${counters.merged} where id = ${imp.id}`;

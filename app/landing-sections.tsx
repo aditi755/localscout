@@ -165,6 +165,23 @@ function How() {
           </li>
         ))}
       </ol>
+
+      {/* Clickable walkthrough of the real app, hosted on Guideless. */}
+      <figure className="mt-14">
+        <figcaption className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <span className="font-hand text-4xl font-semibold leading-none">See it in action</span>
+          <span className="text-sm text-ink-soft">A short walkthrough: finding a spot for a café</span>
+        </figcaption>
+        <div className="overflow-hidden rounded-[2rem] border border-line bg-card p-2 shadow-[0_18px_50px_rgb(61_58_53/0.08)]">
+          <iframe
+            src="https://guideless.ai/share/explore-cafe-locations-in-localscout-mkFC0KwdtOj9/embed"
+            title="Explore café locations in LocalScout"
+            allowFullScreen
+            loading="lazy"
+            className="block aspect-[1008/720] w-full rounded-[1.5rem] border-0 [color-scheme:light]"
+          />
+        </div>
+      </figure>
     </section>
   );
 }
